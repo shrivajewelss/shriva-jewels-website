@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, ShoppingBag } from "lucide-react";
+import { Image, Menu, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext.jsx";
 import MobileMenu from "./MobileMenu.jsx";
 import HeaderSearch from "./HeaderSearch.jsx";
@@ -15,10 +15,9 @@ export default function Header() {
   const { count } = useCart();
 
   const link = ({ isActive }) =>
-    `relative py-1 text-[15px] font-medium tracking-wide transition-colors hover:text-maroon after:absolute after:inset-x-0 after:-bottom-1 after:h-[1.5px] after:origin-left after:bg-maroon after:transition-transform after:duration-300 ${
-      isActive
-        ? "text-maroon font-semibold after:scale-x-100"
-        : "text-ink/90 after:scale-x-0 hover:after:scale-x-100"
+    `relative py-1 text-[15px] font-medium tracking-wide transition-colors hover:text-maroon after:absolute after:inset-x-0 after:-bottom-1 after:h-[1.5px] after:origin-left after:bg-maroon after:transition-transform after:duration-300 ${isActive
+      ? "text-maroon font-semibold after:scale-x-100"
+      : "text-ink/90 after:scale-x-0 hover:after:scale-x-100"
     }`;
 
   return (
@@ -40,10 +39,12 @@ export default function Header() {
             <Link to="/" aria-label="Shriva Jewels — home" className="shrink-0">
               <img
                 src="/brand/shriva-logo.webp"
+                srcSet="/brand/shriva-logo-180w.webp 180w, /brand/shriva-logo.webp 280w"
+                sizes="(max-width: 767px) 86px, 97px"
                 alt="Shriva Jewels - Fashion Jewellery Brand Logo"
-                width="830"
-                height="481"
-                className="h-10 w-auto sm:h-12 md:h-14"
+                width="280"
+                height="162"
+                className="h-10 w-auto aspect-[280/162] sm:h-12 md:h-14"
               />
             </Link>
           </div>

@@ -3,7 +3,7 @@ import { Trash2 } from "lucide-react";
 import { useCart } from "../context/CartContext.jsx";
 import { formatPrice } from "../utils/currency.js";
 import { trackRemoveFromCart } from "../utils/analytics.js";
-import { resolveImageUrl, resolveFallbackImageUrl } from "../utils/image.js";
+import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image.js";
 import QuantitySelector from "./QuantitySelector.jsx";
 
 export default function CartItem({ line }) {
@@ -15,10 +15,11 @@ export default function CartItem({ line }) {
     <li className={`flex gap-4 border-b border-line py-5 ${!isAvailable ? "opacity-75" : ""}`}>
       <Link to={`/product/${product.id}`} className="relative shrink-0 overflow-hidden rounded-md">
         <img
-          src={resolveImageUrl(product.image)}
+          {...getResponsiveImageProps(product.image, "84px", 400)}
           onError={(e) => {
             if (!e.currentTarget.dataset.fallback) {
               e.currentTarget.dataset.fallback = "true";
+              e.currentTarget.removeAttribute("srcset");
               e.currentTarget.src = resolveFallbackImageUrl(product.image);
             }
           }}
@@ -26,6 +27,7 @@ export default function CartItem({ line }) {
           width="96"
           height="128"
           loading="lazy"
+          decoding="async"
           className="h-28 w-[84px] rounded-md bg-sand object-cover"
         />
         {!isAvailable && (

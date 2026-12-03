@@ -1,0 +1,23 @@
+
+# Shriva Jewels 
+
+
+> Handcrafted, anti-tarnish fashion jewellery in India — earrings, necklaces, rings, bracelets, and anklets. Browse the catalogue and book your order directly on WhatsApp.
+
+## Key Pages
+
+- [Home](https://www.shriva.store/): Featured collections, seasonal campaigns, and brand story.
+- [Shop All Jewellery](https://www.shriva.store/products): Full Shriva Jewels product catalogue.
+- [About Us](https://www.shriva.store/about): Brand heritage, craftsmanship, and care guidelines.
+- [Shopping Bag](https://www.shriva.store/cart): Review selected pieces and send a WhatsApp booking request.
+
+## Collections
+
+- [Earrings](https://www.shriva.store/category/earrings): Hoops, ear cuffs, studs, and statement earrings.
+- [Necklaces](https://www.shriva.store/category/necklaces): Pendants, lariats, and mangalsutra-inspired necklaces.
+- [Rings](https://www.shriva.store/category/rings): Everyday bands and stone-set rings.
+- [Bracelets](https://www.shriva.store/category/bracelets): Tennis bracelets, chains, and charm styles.
+
+## Sitemap
+
+- [XML Sitemap](https://www.shriva.store/sitemap.xml): Complete list of indexable product and category URLs.

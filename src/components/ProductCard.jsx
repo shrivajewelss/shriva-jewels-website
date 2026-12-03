@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { formatPrice } from "../utils/currency.js";
 import { trackAddToCart } from "../utils/analytics.js";
-import { resolveImageUrl, resolveFallbackImageUrl } from "../utils/image.js";
+import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image.js";
 
 export default function ProductCard({ product, priority = false }) {
   const { add } = useCart();
@@ -31,10 +31,11 @@ export default function ProductCard({ product, priority = false }) {
         aria-hidden="true"
       >
         <img
-          src={resolveImageUrl(product.image)}
+          {...getResponsiveImageProps(product.image, "(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 23vw")}
           onError={(e) => {
             if (!e.currentTarget.dataset.fallback) {
               e.currentTarget.dataset.fallback = "true";
+              e.currentTarget.removeAttribute("srcset");
               e.currentTarget.src = resolveFallbackImageUrl(product.image);
             }
           }}

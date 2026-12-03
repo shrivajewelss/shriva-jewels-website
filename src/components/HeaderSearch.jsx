@@ -3,7 +3,7 @@ import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { Search, X, ArrowRight } from "lucide-react";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { formatPrice } from "../utils/currency.js";
-import { resolveImageUrl, resolveFallbackImageUrl } from "../utils/image.js";
+import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image.js";
 
 export default function HeaderSearch() {
   const { products } = useCatalog();
@@ -186,16 +186,18 @@ export default function HeaderSearch() {
                       className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-sand/60"
                     >
                       <img
-                        src={resolveImageUrl(p.image)}
+                        {...getResponsiveImageProps(p.image, "44px", 400)}
                         onError={(e) => {
                           if (!e.currentTarget.dataset.fallback) {
                             e.currentTarget.dataset.fallback = "true";
+                            e.currentTarget.removeAttribute("srcset");
                             e.currentTarget.src = resolveFallbackImageUrl(p.image);
                           }
                         }}
                         alt={`${p.name} - Shriva Jewels ${p.category || "jewellery"}`}
                         className="h-11 w-11 rounded-lg object-cover bg-white border border-line/50 shrink-0"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div className="flex-1 min-w-0">
                         <p className="text-xs sm:text-sm font-medium text-ink truncate group-hover:text-maroon transition-colors">
@@ -288,14 +290,17 @@ export default function HeaderSearch() {
                       className="flex w-full items-center gap-3 p-2 text-left hover:bg-sand/60 rounded-lg"
                     >
                       <img
-                        src={resolveImageUrl(p.image)}
+                        {...getResponsiveImageProps(p.image, "40px", 400)}
                         onError={(e) => {
                           if (!e.currentTarget.dataset.fallback) {
                             e.currentTarget.dataset.fallback = "true";
+                            e.currentTarget.removeAttribute("srcset");
                             e.currentTarget.src = resolveFallbackImageUrl(p.image);
                           }
                         }}
                         alt={`${p.name} - Shriva Jewels ${p.category || "jewellery"}`}
+                        loading="lazy"
+                        decoding="async"
                         className="h-10 w-10 rounded object-cover bg-white border border-line/50 shrink-0"
                       />
                       <div className="flex-1 min-w-0">

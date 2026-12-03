@@ -1,4 +1,5 @@
 
+import React, { Suspense, lazy } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 // Components
@@ -6,16 +7,15 @@ import GoogleAnalytics from "./components/GoogleAnalytics.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 
-// Pages
+// Eagerly load Home for fastest initial LCP; lazy-load secondary routes
 import Home from "./pages/Home.jsx";
-import Products from "./pages/Products.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import CategoryPage from "./pages/CategoryPage.jsx";
-import ProductPage from "./pages/ProductPage.jsx";
-import CartPage from "./pages/CartPage.jsx";
-import BookingSuccess from "./pages/BookingSuccess.jsx";
-import NotFound from "./pages/NotFound.jsx";
-import React from "react";
+const Products = lazy(() => import("./pages/Products.jsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
+const CategoryPage = lazy(() => import("./pages/CategoryPage.jsx"));
+const ProductPage = lazy(() => import("./pages/ProductPage.jsx"));
+const CartPage = lazy(() => import("./pages/CartPage.jsx"));
+const BookingSuccess = lazy(() => import("./pages/BookingSuccess.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -48,7 +48,8 @@ export default function App() {
       <ScrollManager />
 
       <main id="main" className="flex-1">
-        <Routes>
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+          <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
 
@@ -82,7 +83,8 @@ export default function App() {
           />
 
           <Route path="*" element={<NotFound />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer />

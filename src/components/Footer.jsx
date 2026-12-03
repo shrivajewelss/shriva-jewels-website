@@ -37,9 +37,9 @@ export default function Footer() {
           <img
             src="/brand/shriva-logo-light.webp"
             alt="Shriva Jewels - Elegant Fashion Jewellery"
-            width="830"
-            height="481"
-            className="h-20 w-auto"
+            width="280"
+            height="162"
+            className="h-20 w-auto aspect-[280/162]"
             loading="lazy"
           />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/80">

@@ -5,7 +5,7 @@ import { useCart } from "../context/CartContext.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { formatPrice } from "../utils/currency.js";
 import { trackViewItem, trackAddToCart } from "../utils/analytics.js";
-import { resolveImageUrl, resolveFallbackImageUrl } from "../utils/image.js";
+import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image.js";
 import QuantitySelector from "../components/QuantitySelector.jsx";
 import ProductGrid from "../components/ProductGrid.jsx";
 import LoadingState from "../components/LoadingState.jsx";
@@ -48,10 +48,11 @@ export default function ProductPage() {
       <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
         <div className="relative overflow-hidden rounded-lg bg-sand">
           <img
-            src={resolveImageUrl(product.image)}
+            {...getResponsiveImageProps(product.image, "(max-width: 767px) 92vw, 46vw")}
             onError={(e) => {
               if (!e.currentTarget.dataset.fallback) {
                 e.currentTarget.dataset.fallback = "true";
+                e.currentTarget.removeAttribute("srcset");
                 e.currentTarget.src = resolveFallbackImageUrl(product.image);
               }
             }}
@@ -59,6 +60,7 @@ export default function ProductPage() {
             width="800"
             height="1067"
             fetchPriority="high"
+            decoding="async"
             className={`aspect-[3/4] w-full object-cover transition-all ${!isAvailable ? "opacity-85 saturate-[0.85]" : ""
               }`}
           />

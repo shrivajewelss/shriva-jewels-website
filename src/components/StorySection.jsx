@@ -1,22 +1,23 @@
 import { Link } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.jsx";
-import { resolveImageUrl } from "../utils/image.js";
+import { getResponsiveImageProps } from "../utils/image.js";
 
 export default function StorySection() {
   const { products } = useCatalog();
   const featuredItem = products.find((p) => p.isFeatured && p.image) || products.find((p) => p.image);
-  const imageSrc = featuredItem ? resolveImageUrl(featuredItem.image) : "";
+  const imageProps = featuredItem ? getResponsiveImageProps(featuredItem.image, "(max-width: 767px) 92vw, 46vw") : null;
 
   return (
     <section className="mt-24 bg-sand">
       <div className="container-page grid items-center gap-10 py-16 md:grid-cols-2 lg:gap-16">
-        {imageSrc ? (
+        {imageProps ? (
           <img
-            src={imageSrc}
+            {...imageProps}
             alt={`${featuredItem.name} — Shriva Jewels handcrafted fine fashion jewellery`}
             width="800"
             height="1200"
             loading="lazy"
+            decoding="async"
             className="aspect-[4/5] w-full rounded-lg object-cover"
           />
         ) : (

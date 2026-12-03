@@ -10,9 +10,12 @@ export default function GoogleAnalytics() {
   const location = useLocation();
   const isFirstLoad = useRef(true);
 
-  // Initialize gtag once on mount
+  // Defer gtag initialization until browser idle so it stays off the critical rendering path
   useEffect(() => {
-    initGA();
+    const id = "requestIdleCallback" in window
+      ? window.requestIdleCallback(initGA, { timeout: 3000 })
+      : setTimeout(initGA, 2000);
+    return () => ("cancelIdleCallback" in window ? window.cancelIdleCallback(id) : clearTimeout(id));
   }, []);
 
   // Track page views on route changes (skip initial load since gtag config fires the first one)

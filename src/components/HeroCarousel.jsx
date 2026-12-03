@@ -13,7 +13,6 @@ export const HERO_SLIDES = [
     id: "everyday-elegance",
     image: "/images/hero/hero-slide-3.webp",
     alt: "Shriva Jewels Elegant Everyday Jewellery Collection - delicate gold necklace and earrings",
-    eyebrow: "Everyday Luxury",
     title: "Elegance in Every Detail",
     subtitle: "Discover jewellery that makes every moment special.",
     ctaText: "Explore Collection",
@@ -69,6 +68,12 @@ export default function HeroCarousel({
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [loadAllSlides, setLoadAllSlides] = useState(false);
+
+  useEffect(() => {
+    const id = setTimeout(() => setLoadAllSlides(true), 2000);
+    return () => clearTimeout(id);
+  }, []);
   const timerRef = useRef(null);
   const touchStartXRef = useRef(0);
   const touchStartYRef = useRef(0);
@@ -161,34 +166,39 @@ export default function HeroCarousel({
           return (
             <div
               key={slide.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isActive
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isActive
                   ? "opacity-100 z-10 pointer-events-auto"
                   : "opacity-0 z-0 pointer-events-none"
-              }`}
+                }`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${totalSlides}: ${slide.title}`}
               aria-hidden={!isActive}
+              inert={!isActive}
             >
               {/* Campaign Image */}
-              <img
-                src={slide.image}
-                onError={(e) => {
-                  if (!e.currentTarget.dataset.fallback) {
-                    e.currentTarget.dataset.fallback = "true";
-                    e.currentTarget.src = `https://www.shriva.store${slide.image}`;
-                  }
-                }}
-                alt={slide.alt}
-                width="1600"
-                height="900"
-                fetchPriority={index === 0 ? "high" : "auto"}
-                loading={index === 0 ? "eager" : "lazy"}
-                className={`w-full h-full object-cover ${slide.focalClass} transition-transform duration-1000 ease-out ${
-                  isActive ? "scale-100" : "scale-105"
-                } brightness-[1.03] contrast-[1.02]`}
-              />
+              {(index === 0 || isActive || loadAllSlides) && (
+                <img
+                  src={slide.image}
+                  srcSet={`${slide.image.replace("/images/hero/", "/images/hero/768w/")} 768w, ${slide.image} 1376w`}
+                  sizes="100vw"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallback) {
+                      e.currentTarget.dataset.fallback = "true";
+                      e.currentTarget.removeAttribute("srcset");
+                      e.currentTarget.src = `https://www.shriva.store${slide.image}`;
+                    }
+                  }}
+                  alt={slide.alt}
+                  width="1376"
+                  height="768"
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding={index === 0 ? "sync" : "async"}
+                  className={`w-full h-full object-cover ${slide.focalClass} transition-transform duration-1000 ease-out ${isActive ? "scale-100" : "scale-105"
+                    } brightness-[1.03] contrast-[1.02]`}
+                />
+              )}
 
               {/* Directional gradient overlay for text readability without washing out jewellery */}
               <div
@@ -202,7 +212,6 @@ export default function HeroCarousel({
                   <div className="max-w-[290px] xs:max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl text-left pl-0.5 sm:pl-2">
                     {/* Eyebrow / Campaign Tag */}
                     <p className="inline-flex items-center gap-1.5 text-[9px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#e8c89b] mb-1 sm:mb-2.5 drop-shadow">
-                      <span className="w-3 sm:w-4 h-px bg-[#e8c89b]" aria-hidden="true" />
                       <span>{slide.eyebrow}</span>
                     </p>
 
@@ -220,6 +229,7 @@ export default function HeroCarousel({
                     <div className="mt-3 sm:mt-5">
                       <Link
                         to={slide.ctaLink}
+                        tabIndex={isActive ? undefined : -1}
                         className="group inline-flex items-center gap-2 rounded-full bg-cream px-5 sm:px-8 py-2 sm:py-3 text-[11px] sm:text-sm font-medium tracking-widest uppercase text-maroon hover:bg-white hover:text-maroon-deep transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98]"
                       >
                         <span>{slide.ctaText}</span>
@@ -255,7 +265,7 @@ export default function HeroCarousel({
 
         {/* Minimal Slide Indicator Dots (Bottom Center) */}
         <div
-          className="absolute bottom-2.5 sm:bottom-6 md:bottom-7 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2.5"
+          className="absolute bottom-1 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-0.5 sm:gap-1"
           role="tablist"
           aria-label="Slide indicators"
         >
@@ -269,12 +279,16 @@ export default function HeroCarousel({
                 aria-selected={isActive}
                 aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
                 onClick={() => goToSlide(idx)}
-                className={`h-1 sm:h-1.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream ${
-                  isActive
-                    ? "w-6 sm:w-10 bg-cream shadow-md"
-                    : "w-1.5 sm:w-2.5 bg-white/40 hover:bg-white/70"
-                }`}
-              />
+                className="flex min-h-[24px] min-w-[24px] items-center justify-center rounded-full px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1 sm:h-1.5 rounded-full transition-all duration-300 ${isActive
+                      ? "w-6 sm:w-10 bg-cream shadow-md"
+                      : "w-1.5 sm:w-2.5 bg-white/40 hover:bg-white/70"
+                    }`}
+                />
+              </button>
             );
           })}
         </div>

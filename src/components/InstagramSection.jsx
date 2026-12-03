@@ -1,7 +1,7 @@
 import { Instagram } from "lucide-react";
 import { INSTAGRAM_URL } from "../utils/booking.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
-import { resolveImageUrl } from "../utils/image.js";
+import { getResponsiveImageProps } from "../utils/image.js";
 
 export default function InstagramSection() {
   const { products } = useCatalog();
@@ -24,9 +24,10 @@ export default function InstagramSection() {
               className="group block overflow-hidden rounded-md bg-sand"
             >
               <img
-                src={resolveImageUrl(p.image)}
+                {...getResponsiveImageProps(p.image, "(max-width: 1023px) 31vw, 16vw", 400)}
                 alt={`${p.name} featured on Instagram`}
                 loading="lazy"
+                decoding="async"
                 width="800"
                 height="800"
                 className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
