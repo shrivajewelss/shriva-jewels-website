@@ -56,7 +56,7 @@ export default function Sidebar({ isOpen, onClose }) {
         <div className="flex h-16 sm:h-20 items-center justify-between border-b border-line px-6 bg-cream/30">
           <div className="flex items-center gap-3">
             <img
-              src="https://www.shriva.store/brand/shriva-logo.png"
+              src="/brand/shriva-logo.webp"
               alt="Shriva Jewels"
               className="h-9 w-auto"
             />

@@ -41,7 +41,7 @@ export default function Login() {
         <div className="text-center">
           <Link to="/" className="inline-block">
             <img
-              src="https://www.shriva.store/brand/shriva-logo.png"
+              src="/brand/shriva-logo.webp"
               alt="Shriva Jewels"
               className="mx-auto h-14 sm:h-16 w-auto"
             />
@@ -132,21 +132,10 @@ export default function Login() {
             loading={loading}
             className="w-full h-11 text-sm font-semibold shadow-md flex items-center justify-center gap-2"
           >
-            <span>Sign in to Dashboard</span>
-            <ArrowRight size={16} />
+            <span>Sign in </span>
           </Button>
         </form>
 
-        {/* Security Notice */}
-        <div className="border-t border-line/60 pt-4 text-center">
-          <p className="text-[11px] text-muted leading-relaxed">
-            Authorized administrative access strictly limited to active verified profiles:{" "}
-            <span className="font-medium text-ink">
-              Shriva Jewels, Aradhana Dholu
-            </span>
-            . All activities are recorded.
-          </p>
-        </div>
       </div>
     </div>
   );

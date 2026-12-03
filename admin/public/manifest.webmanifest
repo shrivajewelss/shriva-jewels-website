@@ -1,0 +1,25 @@
+{
+  "name": "Shriva Jewels Admin",
+  "short_name": "Shriva Admin",
+  "description": "Shriva Jewels store management, orders, inventory, and analytics.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf5ee",
+  "theme_color": "#62190D",
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
