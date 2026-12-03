@@ -187,7 +187,7 @@ export default function OrderDetail() {
             <div className="flex justify-between items-start border-b border-line pb-6">
               <div>
                 <img
-                  src="https://www.shriva.store/brand/shriva-logo.png"
+                  src="/brand/shriva-logo.webp"
                   alt="Shriva Jewels"
                   className="h-14 w-auto mb-2"
                 />

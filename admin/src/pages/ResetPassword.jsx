@@ -31,7 +31,7 @@ export default function ResetPassword() {
       <div className="w-full max-w-md space-y-8 rounded-2xl border border-line bg-white p-8 sm:p-10 shadow-2xl">
         <div className="text-center">
           <img
-            src="https://www.shriva.store/brand/shriva-logo.png"
+            src="/brand/shriva-logo.webp"
             alt="Shriva Jewels"
             className="mx-auto h-14 w-auto"
           />
