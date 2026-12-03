@@ -127,7 +127,7 @@ export default function MobileMenu({ open, onClose }) {
         <div className="flex h-16 sm:h-20 items-center justify-between border-b border-line px-5 sm:px-6">
           <Link to="/" onClick={onClose} aria-label="Shriva Jewels — home" className="shrink-0">
             <img
-              src="https://www.shriva.store//brand/shriva-logo.png"
+              src="/brand/shriva-logo.webp"
               alt="Shriva Jewels - Fashion Jewellery Brand Logo"
               width="830"
               height="481"

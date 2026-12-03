@@ -35,7 +35,7 @@ export default function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.4fr]">
         <div>
           <img
-            src="https://www.shriva.store//brand/shriva-logo-light.png"
+            src="/brand/shriva-logo-light.webp"
             alt="Shriva Jewels - Elegant Fashion Jewellery"
             width="830"
             height="481"

@@ -11,7 +11,7 @@ import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 export const HERO_SLIDES = [
   {
     id: "everyday-elegance",
-    image: "/images/hero/hero-slide-3.jpg",
+    image: "/images/hero/hero-slide-3.webp",
     alt: "Shriva Jewels Elegant Everyday Jewellery Collection - delicate gold necklace and earrings",
     eyebrow: "Everyday Luxury",
     title: "Elegance in Every Detail",
@@ -24,7 +24,7 @@ export const HERO_SLIDES = [
   },
   {
     id: "timeless-gold",
-    image: "/images/hero/hero-slide-2.jpg",
+    image: "/images/hero/hero-slide-2.webp",
     alt: "Shriva Jewels Timeless Gold Collection - radiant gold necklace, earrings and rings",
     eyebrow: "Heritage Craftsmanship",
     title: "A Touch of Timeless Luxury",
@@ -37,7 +37,7 @@ export const HERO_SLIDES = [
   },
   {
     id: "floral-collection",
-    image: "/images/hero/hero-slide-1.jpg",
+    image: "/images/hero/hero-slide-1.webp",
     alt: "Shriva Jewels Floral Jewellery Collection - handcrafted floral necklace and cocktail ring",
     eyebrow: "Nature Inspired",
     title: "Beauty That Blooms Forever",
@@ -50,7 +50,7 @@ export const HERO_SLIDES = [
   },
   {
     id: "signature-collection",
-    image: "/images/hero/hero-slide-4.jpg",
+    image: "/images/hero/hero-slide-4.webp",
     alt: "Shriva Jewels Signature Collection - high jewellery statement collar and chandelier earrings",
     eyebrow: "Haute Joaillerie",
     title: "Designed to Make You Shine",

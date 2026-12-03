@@ -39,7 +39,7 @@ export default function Header() {
             </button>
             <Link to="/" aria-label="Shriva Jewels — home" className="shrink-0">
               <img
-                src="https://www.shriva.store//brand/shriva-logo.png"
+                src="/brand/shriva-logo.webp"
                 alt="Shriva Jewels - Fashion Jewellery Brand Logo"
                 width="830"
                 height="481"

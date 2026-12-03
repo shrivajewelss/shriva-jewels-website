@@ -12,7 +12,11 @@ export function resolveImageUrl(image) {
   ) {
     return image;
   }
-  return image.startsWith("/") ? image : `/${image}`;
+  const normalized = image.startsWith("/") ? image : `/${image}`;
+  if (normalized.startsWith("/images/") || normalized.startsWith("/brand/")) {
+    return normalized.replace(/\.(png|jpe?g)$/i, ".webp");
+  }
+  return normalized;
 }
 
 export function resolveFallbackImageUrl(image) {
