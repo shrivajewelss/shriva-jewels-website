@@ -124,11 +124,14 @@ export default function HeaderSearch() {
 
       {/* Desktop Search Bar (md and up) */}
       <div className="hidden md:block relative w-44 lg:w-60">
-        <form onSubmit={handleSubmit} className="relative flex items-center">
+        <form
+          onSubmit={handleSubmit}
+          className="relative flex h-10 w-full items-center rounded-full border border-line bg-white/90 transition-all focus-within:border-maroon focus-within:bg-white focus-within:ring-1 focus-within:ring-maroon"
+        >
           <button
             type="submit"
             aria-label="Submit search"
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted hover:text-maroon transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:text-maroon transition-colors"
           >
             <Search size={15} strokeWidth={1.8} />
           </button>
@@ -151,14 +154,14 @@ export default function HeaderSearch() {
             }}
             placeholder="Search jewellery..."
             aria-label="Search jewellery"
-            className="h-10 w-full rounded-full border border-line bg-white/90 pl-9 pr-8 text-xs lg:text-sm text-ink placeholder:text-muted/70 transition-all focus:border-maroon focus:bg-white focus:outline-none focus:ring-1 focus:ring-maroon"
+            className="h-full min-w-0 flex-1 bg-transparent pr-8 text-xs lg:text-sm text-ink placeholder:text-muted/70 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={handleClear}
               aria-label="Clear search text"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full text-muted hover:bg-sand/60 hover:text-ink transition-colors"
+              className="mr-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:bg-sand/60 hover:text-ink transition-colors"
             >
               <X size={13} />
             </button>
