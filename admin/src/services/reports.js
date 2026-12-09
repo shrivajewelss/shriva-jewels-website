@@ -1,5 +1,6 @@
 import { supabase } from "./supabase.js";
-import { LOW_STOCK_THRESHOLD } from "./inventory.js";
+
+const LOW_STOCK_THRESHOLD = 5;
 
 /**
  * Calculates Dashboard overview statistics from real Supabase data.
@@ -14,28 +15,16 @@ export async function getDashboardStats() {
     // 2. Fetch Products
     const { data: products, error: prodsErr } = await supabase
       .from("products")
-      .select("id, name, price, status");
+      .select("id, name, price, status, units");
 
-    // 3. Fetch Inventory
-    const { data: inventory, error: invErr } = await supabase
-      .from("inventory")
-      .select("product_id, quantity, low_stock_threshold");
-
-    // 4. Fetch Stock Batches Items for Cost of Goods / Valuation
-    const { data: batchItems } = await supabase
-      .from("stock_batch_items")
-      .select("product_id, quantity, remaining_quantity, purchase_cost");
-
-    // 5. Fetch Expenses
+    // 3. Fetch Expenses
     const { data: expenses } = await supabase
       .from("expenses")
       .select("amount, category, expense_date");
 
     const orderList = orders || [];
     const prodList = products || [];
-    const invList = inventory || [];
     const expList = expenses || [];
-    const bItemList = batchItems || [];
 
     // Revenue calculations (from valid non-cancelled orders)
     const validOrders = orderList.filter(
@@ -56,24 +45,14 @@ export async function getDashboardStats() {
     // Unique customer count
     const uniqueCustomers = new Set(orderList.map((o) => o.phone || o.email).filter(Boolean)).size;
 
-    // Inventory Valuation & Low stock count
-    const lowStockCount = invList.filter(
-      (i) => (i.quantity ?? 0) <= (i.low_stock_threshold ?? LOW_STOCK_THRESHOLD)
+    // Stock Valuation & Low stock count (derived directly from products.units)
+    const lowStockCount = prodList.filter(
+      (p) => (p.units ?? 0) <= LOW_STOCK_THRESHOLD
     ).length;
 
-    // Calculate product cost map from batch items (weighted average or latest FIFO batch cost)
-    const costMap = {};
-    for (const b of bItemList) {
-      if (!costMap[b.product_id] || b.remaining_quantity > 0) {
-        costMap[b.product_id] = Number(b.purchase_cost) || 0;
-      }
-    }
-
-    // Total Inventory Valuation (units in stock * purchase cost or fallback 50% of retail price)
-    const inventoryValuation = invList.reduce((val, item) => {
-      const prod = prodList.find((p) => p.id === item.product_id);
-      const cost = costMap[item.product_id] || (prod ? Number(prod.price) * 0.5 : 0);
-      return val + (item.quantity || 0) * cost;
+    const inventoryValuation = prodList.reduce((val, prod) => {
+      const cost = Number(prod.price) * 0.5;
+      return val + (prod.units || 0) * cost;
     }, 0);
 
     // Total Expenses

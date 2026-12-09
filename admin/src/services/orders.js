@@ -161,33 +161,6 @@ export async function updateOrderStatus(orderId, newStatus, note = "") {
 
   if (updateErr) return { error: updateErr.message };
 
-  // 2. Inventory Policy: If transitioning to cancelled or returned, restore inventory via RPC
-  if (
-    (normalizedNewStatus === "cancelled" || normalizedNewStatus === "returned") &&
-    previousStatus !== "cancelled" &&
-    previousStatus !== "returned"
-  ) {
-    const items = currentOrder.order_items || [];
-    for (const item of items) {
-      if (!item.product_id || !item.quantity) continue;
-
-      const { data: updatedQty, error: rpcErr } = await supabase.rpc("adjust_inventory", {
-        p_product_id: item.product_id,
-        p_delta: item.quantity,
-        p_movement_type: "return",
-        p_note: note || `Order ${currentOrder.order_number} marked ${normalizedNewStatus}`,
-      });
-      if (rpcErr) {
-        console.warn("Inventory restore warning:", rpcErr.message);
-      } else if (updatedQty != null) {
-        await supabase
-          .from("products")
-          .update({ units: updatedQty, updated_at: new Date().toISOString() })
-          .eq("id", item.product_id);
-      }
-    }
-  }
-
   await logAdminActivity(
     "order_status_update",
     {

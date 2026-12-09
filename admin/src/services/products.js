@@ -1,11 +1,6 @@
 import { supabase } from "./supabase.js";
 import { logAdminActivity } from "./audit.js";
 
-function extractInventory(inventoryField) {
-  if (Array.isArray(inventoryField)) return inventoryField[0] || null;
-  return inventoryField || null;
-}
-
 export async function getProducts({ search = "", categoryId = "", status = "" } = {}) {
   let query = supabase
     .from("products")
@@ -25,8 +20,7 @@ export async function getProducts({ search = "", categoryId = "", status = "" } 
       image_url,
       created_at,
       updated_at,
-      categories ( id, name, slug ),
-      inventory ( id, product_id, quantity, low_stock_threshold, updated_at )
+      categories ( id, name, slug )
     `)
     .order("created_at", { ascending: false });
 
@@ -43,16 +37,12 @@ export async function getProducts({ search = "", categoryId = "", status = "" } 
   const { data, error } = await query;
   if (error) return { data: [], error: error.message };
 
-  const formatted = (data || []).map((p) => {
-    const inv = extractInventory(p.inventory);
-    return {
-      ...p,
-      main_image: p.image_url || "/images/products/p02.jpg",
-      stock_quantity: inv?.quantity ?? p.units ?? 0,
-      low_stock_threshold: inv?.low_stock_threshold ?? 5,
-      inventory_id: inv?.id || null,
-    };
-  });
+  const formatted = (data || []).map((p) => ({
+    ...p,
+    main_image: p.image_url || "/brand/shriva-logo.webp",
+    stock_quantity: p.units ?? 0,
+    low_stock_threshold: 5,
+  }));
 
   return { data: formatted, error: null };
 }
@@ -76,22 +66,19 @@ export async function getProductById(id) {
       image_url,
       created_at,
       updated_at,
-      categories ( id, name, slug ),
-      inventory ( id, product_id, quantity, low_stock_threshold, updated_at )
+      categories ( id, name, slug )
     `)
     .eq("id", id)
     .single();
 
   if (error) return { data: null, error: error.message };
 
-  const inv = extractInventory(data.inventory);
   return {
     data: {
       ...data,
-      main_image: data.image_url || "/images/products/p02.jpg",
-      stock_quantity: inv?.quantity ?? data.units ?? 0,
-      low_stock_threshold: inv?.low_stock_threshold ?? 5,
-      inventory_id: inv?.id || null,
+      main_image: data.image_url || "/brand/shriva-logo.webp",
+      stock_quantity: data.units ?? 0,
+      low_stock_threshold: 5,
     },
     error: null,
   };
@@ -141,17 +128,6 @@ export async function createProduct(productData, initialStock = 0) {
     .single();
 
   if (error) return { data: null, error: error.message };
-
-  // Attempt to create initial inventory row (may be restricted if RLS only allows SELECT on inventory)
-  const { error: invErr } = await supabase.from("inventory").insert([
-    {
-      product_id: product.id,
-      quantity: Math.max(0, Number(initialStock) || 0),
-    },
-  ]);
-  if (invErr) {
-    console.warn("Inventory initial row notice:", invErr.message);
-  }
 
   await logAdminActivity("create_product", { product_id: product.id, name: product.name }, { entityType: "product", entityId: product.id });
 
@@ -213,19 +189,17 @@ export async function archiveProduct(id, currentStatus) {
 }
 
 export async function deleteProduct(id, name) {
-  // Check if product is referenced in order_items or stock_movements before deleting
-  const [{ count: orderItemCount }, { count: movementCount }] = await Promise.all([
-    supabase.from("order_items").select("*", { count: "exact", head: true }).eq("product_id", id),
-    supabase.from("stock_movements").select("*", { count: "exact", head: true }).eq("product_id", id),
-  ]);
+  const { count: orderItemCount } = await supabase
+    .from("order_items")
+    .select("*", { count: "exact", head: true })
+    .eq("product_id", id);
 
-  if ((orderItemCount && orderItemCount > 0) || (movementCount && movementCount > 0)) {
+  if (orderItemCount && orderItemCount > 0) {
     return {
-      error: `Cannot delete product: It has ${orderItemCount || 0} order item(s) and ${movementCount || 0} stock movement(s). Please archive it instead to preserve history.`,
+      error: `Cannot delete product: It has ${orderItemCount} order item(s). Please archive it instead to preserve history.`,
     };
   }
 
-  await supabase.from("inventory").delete().eq("product_id", id);
   const { error } = await supabase.from("products").delete().eq("id", id);
 
   if (!error) {

@@ -556,9 +556,6 @@ export default function Products() {
                 onChange={(e) => setFormData({ ...formData, initialStock: e.target.value })}
                 className="w-full sm:max-w-xs rounded-lg border border-line px-3 py-2 text-sm text-ink focus:border-maroon focus:outline-none"
               />
-              <p className="text-[11px] text-muted mt-1">
-                Note: Dedicated supplier batches with purchase cost tracking can be entered in the Stock Batches section.
-              </p>
             </div>
           )}
 

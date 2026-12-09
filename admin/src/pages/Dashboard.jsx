@@ -19,7 +19,6 @@ import Badge from "../components/Badge.jsx";
 import Button from "../components/Button.jsx";
 import { getDashboardStats, getRevenueTrends } from "../services/reports.js";
 import { getOrders } from "../services/orders.js";
-import { getInventoryList } from "../services/inventory.js";
 import { getAuditLogs } from "../services/audit.js";
 import { formatCurrency } from "../utils/currency.js";
 import { formatDate, getRelativeTime } from "../utils/date.js";
@@ -28,7 +27,6 @@ export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [trends, setTrends] = useState({ monthly: [], weekly: [] });
   const [recentOrders, setRecentOrders] = useState([]);
-  const [lowStockItems, setLowStockItems] = useState([]);
   const [recentActivities, setRecentActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [dateFilter, setDateFilter] = useState("all");
@@ -36,18 +34,16 @@ export default function Dashboard() {
   useEffect(() => {
     async function loadData() {
       setLoading(true);
-      const [statsRes, trendsRes, ordersRes, invRes, auditRes] = await Promise.all([
+      const [statsRes, trendsRes, ordersRes, auditRes] = await Promise.all([
         getDashboardStats(),
         getRevenueTrends(),
         getOrders(),
-        getInventoryList({ lowStockOnly: true }),
         getAuditLogs(6),
       ]);
 
       if (statsRes.data) setStats(statsRes.data);
       if (trendsRes) setTrends(trendsRes);
       if (ordersRes.data) setRecentOrders(ordersRes.data.slice(0, 5));
-      if (invRes.data) setLowStockItems(invRes.data.slice(0, 5));
       if (auditRes.data) setRecentActivities(auditRes.data);
       setLoading(false);
     }
@@ -129,13 +125,6 @@ export default function Dashboard() {
           subtitle="After operating expenses"
           icon={IndianRupee}
           color="gold"
-        />
-        <StatsCard
-          title="Inventory Valuation"
-          value={formatCurrency(stats?.inventory_valuation || 0)}
-          subtitle="Total stock at purchase cost"
-          icon={Layers}
-          color="blue"
         />
       </div>
 
@@ -233,20 +222,13 @@ export default function Dashboard() {
 
           {/* Quick Actions Card */}
           <Card title="Quick Management Actions" subtitle="Fast administrative workflows">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <Link
                 to="/products?action=new"
                 className="flex flex-col items-center justify-center rounded-xl border border-line bg-cream/30 p-4 text-center hover:border-maroon hover:bg-sand/40 transition-colors group"
               >
                 <Gem size={22} className="text-maroon mb-2 group-hover:scale-110 transition-transform" />
                 <span className="text-xs font-semibold text-ink">Add Product</span>
-              </Link>
-              <Link
-                to="/stock-batches?action=new"
-                className="flex flex-col items-center justify-center rounded-xl border border-line bg-cream/30 p-4 text-center hover:border-maroon hover:bg-sand/40 transition-colors group"
-              >
-                <Layers size={22} className="text-maroon mb-2 group-hover:scale-110 transition-transform" />
-                <span className="text-xs font-semibold text-ink">New Stock Batch</span>
               </Link>
               <Link
                 to="/expenses?action=new"
@@ -266,44 +248,8 @@ export default function Dashboard() {
           </Card>
         </div>
 
-        {/* Right Column (1 span): Low Stock Alerts & Recent Activities */}
+        {/* Right Column (1 span): Recent Activities */}
         <div className="space-y-8">
-          {/* Low Stock Alerts */}
-          <Card
-            title="Low Stock Alerts"
-            subtitle="Pieces below safety threshold (≤ 5 units)"
-            action={
-              <Link to="/inventory?filter=low" className="text-xs font-medium text-maroon hover:underline">
-                View all
-              </Link>
-            }
-          >
-            {lowStockItems.length === 0 ? (
-              <p className="py-6 text-center text-xs text-muted">
-                All inventory quantities are currently above safety thresholds.
-              </p>
-            ) : (
-              <div className="divide-y divide-line/60">
-                {lowStockItems.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between py-2.5">
-                    <div className="min-w-0 pr-2">
-                      <p className="text-xs font-medium text-ink truncate">{item.product_name}</p>
-                      <p className="text-[10px] text-muted">{item.category_name}</p>
-                    </div>
-                    <span
-                      className={`text-xs font-bold px-2 py-0.5 rounded ${
-                        item.quantity === 0
-                          ? "bg-red-100 text-red-800"
-                          : "bg-amber-100 text-amber-800"
-                      }`}
-                    >
-                      {item.quantity} left
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
 
           {/* Recent Admin Activity */}
           <Card

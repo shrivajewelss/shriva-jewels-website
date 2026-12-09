@@ -31,8 +31,8 @@ export default {
         muted: "#7A6E63",
       },
       fontFamily: {
-        display: ["Cormorant Garamond", "serif"],
-        sans: ["Jost", "sans-serif"],
+        display: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
       },
       boxShadow: {
         luxury: "0 4px 20px -2px rgba(98, 25, 13, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.04)",
