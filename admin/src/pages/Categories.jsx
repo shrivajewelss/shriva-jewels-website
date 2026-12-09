@@ -3,6 +3,7 @@ import { Plus, Edit2, Trash2, FolderTree, Image as ImageIcon } from "lucide-reac
 import DataTable from "../components/DataTable.jsx";
 import Modal from "../components/Modal.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
+import MediaPickerModal from "../components/MediaPickerModal.jsx";
 import Button from "../components/Button.jsx";
 import Badge from "../components/Badge.jsx";
 import {
@@ -27,6 +28,7 @@ export default function Categories() {
     sort_order: 0,
     is_active: true,
   });
+  const [mediaPickerOpen, setMediaPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState(null);
 
@@ -272,15 +274,38 @@ export default function Categories() {
 
           <div>
             <label className="block text-xs font-medium uppercase tracking-wider text-muted mb-1">
-              Banner / Card Image URL
+              Banner / Card Image (Media Library)
             </label>
-            <input
-              type="text"
-              value={formData.image_url}
-              onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-              placeholder="e.g. /images/products/p19.jpg or https://..."
-              className="w-full rounded-lg border border-line px-3 py-2 text-sm text-ink focus:border-maroon focus:outline-none"
-            />
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                icon={ImageIcon}
+                onClick={() => setMediaPickerOpen(true)}
+                className="w-full justify-center"
+              >
+                {formData.image_url ? "Change from Media Library" : "Select from Media Library"}
+              </Button>
+              {formData.image_url && (
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, image_url: "" })}
+                  className="shrink-0 rounded-lg border border-line px-3 py-2 text-xs font-medium text-muted hover:border-red-300 hover:text-red-700"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            {formData.image_url && (
+              <div className="mt-2.5 flex items-center gap-3 rounded-lg border border-line/60 bg-cream/30 p-2.5">
+                <img
+                  src={formData.image_url}
+                  alt="Category preview"
+                  className="h-14 w-12 rounded-md object-cover border border-line bg-sand"
+                />
+                <p className="text-xs text-muted truncate flex-1">{formData.image_url}</p>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -343,6 +368,12 @@ export default function Categories() {
         title="Delete Category"
         message={`Are you sure you want to delete "${deleteModal.category?.name}"? A category cannot be deleted if active products are assigned to it.`}
         confirmText="Delete Category"
+      />
+      <MediaPickerModal
+        isOpen={mediaPickerOpen}
+        onClose={() => setMediaPickerOpen(false)}
+        selectedUrl={formData.image_url}
+        onSelect={(url) => setFormData((prev) => ({ ...prev, image_url: url }))}
       />
     </div>
   );

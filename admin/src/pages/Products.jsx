@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Plus, Edit2, Archive, Trash2, Search, Upload } from "lucide-react";
+import { Plus, Edit2, Archive, Trash2, Search, Image as ImageIcon } from "lucide-react";
 import DataTable from "../components/DataTable.jsx";
 import Modal from "../components/Modal.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
+import MediaPickerModal from "../components/MediaPickerModal.jsx";
 import Button from "../components/Button.jsx";
 import Badge from "../components/Badge.jsx";
-import { uploadProductImage } from "../services/cloudinary.js";
 import {
   getProducts,
   createProduct,
@@ -45,7 +45,7 @@ export default function Products() {
     image_url: "",
     initialStock: 0,
   });
-  const [uploadingImage, setUploadingImage] = useState(false);
+  const [mediaPickerOpen, setMediaPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState(null);
 
@@ -118,22 +118,6 @@ export default function Products() {
     });
     setFormError(null);
     setModalOpen(true);
-  };
-
-  const handleImageUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingImage(true);
-    setFormError(null);
-    try {
-      const res = await uploadProductImage(file);
-      setFormData((prev) => ({ ...prev, image_url: res.secure_url }));
-    } catch (err) {
-      setFormError(err.message || "Failed to upload product image.");
-    } finally {
-      setUploadingImage(false);
-      e.target.value = "";
-    }
   };
 
   const handleSave = async (e) => {
@@ -519,27 +503,27 @@ export default function Products() {
 
             <div>
               <label className="block text-xs font-medium uppercase tracking-wider text-muted mb-1">
-                Product Image URL
+                Product Image (Media Library)
               </label>
               <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={formData.image_url}
-                  onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                  placeholder="https://... or /images/..."
-                  className="w-full rounded-lg border border-line px-3 py-2 text-sm text-ink focus:border-maroon focus:outline-none"
-                />
-                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-line bg-cream/60 px-2.5 py-2 text-xs font-medium text-ink hover:border-maroon hover:text-maroon transition-colors">
-                  <Upload size={14} />
-                  <span>{uploadingImage ? "..." : "Upload"}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    disabled={uploadingImage}
-                    onChange={handleImageUpload}
-                    className="sr-only"
-                  />
-                </label>
+                <Button
+                  type="button"
+                  variant="outline"
+                  icon={ImageIcon}
+                  onClick={() => setMediaPickerOpen(true)}
+                  className="w-full justify-center"
+                >
+                  {formData.image_url ? "Change from Media Library" : "Select from Media Library"}
+                </Button>
+                {formData.image_url && (
+                  <button
+                    type="button"
+                    onClick={() => setFormData({ ...formData, image_url: "" })}
+                    className="shrink-0 rounded-lg border border-line px-3 py-2 text-xs font-medium text-muted hover:border-red-300 hover:text-red-700"
+                  >
+                    Clear
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -627,6 +611,12 @@ export default function Products() {
         }
         confirmText={confirmModal.type === "delete" ? "Delete" : "Confirm Archive"}
         confirmVariant={confirmModal.type === "delete" ? "danger" : "primary"}
+      />
+      <MediaPickerModal
+        isOpen={mediaPickerOpen}
+        onClose={() => setMediaPickerOpen(false)}
+        selectedUrl={formData.image_url}
+        onSelect={(url) => setFormData((prev) => ({ ...prev, image_url: url }))}
       />
     </div>
   );
