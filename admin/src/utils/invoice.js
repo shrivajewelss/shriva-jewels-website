@@ -5,9 +5,9 @@ export const BUSINESS_DETAILS = {
   name: "Shriva Jewels",
   tagline: "Jewellery That Speaks Your Style",
   website: "https://www.shriva.store",
-  supportEmail: "care@shriva.store",
+  supportEmail: "shrivajewelss@gmail.com",
   supportPhone: "+91 98983 84604",
-  city: "Surat, Gujarat, India",
+  city: "Ahmedabad, Gujarat, India",
 };
 
 export function generateInvoiceNumber(orderNumber, createdAt) {
