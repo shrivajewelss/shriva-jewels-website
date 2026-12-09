@@ -15,7 +15,7 @@ export const isCloudinaryConfigured = Boolean(CLOUD_NAME && CLOUD_NAME !== "your
  * Generate optimized Cloudinary delivery URL with automatic format and compression.
  */
 export function getOptimizedImageUrl(publicIdOrUrl, { width = 800, height = null, crop = "limit" } = {}) {
-  if (!publicIdOrUrl) return "/images/products/p02.jpg";
+  if (!publicIdOrUrl) return "/brand/shriva-logo.webp";
 
   // If already an absolute URL not on Cloudinary, return as is
   if (publicIdOrUrl.startsWith("http") && !publicIdOrUrl.includes("res.cloudinary.com")) {
@@ -53,18 +53,9 @@ export function getThumbnailUrl(publicIdOrUrl) {
  */
 export async function uploadProductImage(file) {
   if (!isCloudinaryConfigured) {
-    // Graceful local preview mode until real Cloudinary credentials are provided
-    const localUrl = URL.createObjectURL(file);
-    return {
-      public_id: `local_${Date.now()}`,
-      secure_url: localUrl,
-      width: 800,
-      height: 1067,
-      format: file.type.split("/")[1] || "jpg",
-      bytes: file.size ?? null,
-      isLocalFallback: true,
-      notice: "Cloudinary credentials not yet configured in .env. Stored as local preview.",
-    };
+    throw new Error(
+      "Cloudinary is not configured. Set VITE_CLOUDINARY_CLOUD_NAME and VITE_CLOUDINARY_UPLOAD_PRESET in your environment variables."
+    );
   }
 
   const formData = new FormData();
