@@ -1,11 +1,11 @@
 import HeroCarousel, { HERO_SLIDES } from "./HeroCarousel.jsx";
 
 const CHRISTMAS_MESSAGES = [
-  "🎄 Shriva Jewels Wishes You a Joyous & Sparkling Christmas",
-  "May This Festive Season Fill Your Days with Warmth, Love & Golden Radiance",
-  "Gift Timeless Handcrafted Elegance to Those Who Mean the Most",
-  "Celebrate the Magic of Christmas & Every Special Moment with Shriva Jewels",
-  "Wishing You and Your Loved Ones a Merry Christmas & Happy Holidays ✨",
+  "🎄 Merry Christmas from everyone at Shriva Jewels",
+  "Find a Christmas gift for someone who makes your days brighter",
+  "Dress up for Christmas dinner with earrings, rings and more",
+  "Give a piece of jewellery they can wear long after Christmas",
+  "Wishing you and your loved ones a joyful holiday season ✨",
 ];
 
 export default function HeroSection() {
