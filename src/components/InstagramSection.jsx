@@ -1,3 +1,4 @@
+import reviews from "../photoReviews.json";
 import { Instagram } from "lucide-react";
 import { INSTAGRAM_URL } from "../utils/booking.js";
 import { useCatalog } from "../context/CatalogContext.jsx";
@@ -7,12 +8,23 @@ export default function InstagramSection() {
   const { products } = useCatalog();
   const tiles = products.filter((p) => p.image).slice(0, 6);
 
-  if (tiles.length === 0) return null;
+  if (!reviews.length && tiles.length === 0) return null;
 
   return (
     <section className="container-page pt-24" aria-labelledby="ig-h">
-      <p className="eyebrow text-center">Follow along</p>
+      <p className="eyebrow text-center">The Shriva Love Club</p>
       <h2 id="ig-h" className="mt-2 text-center text-4xl sm:text-5xl">@shriva._jewels</h2>
+      {reviews.length > 0 && (
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {reviews.map(({ photo, name, quote, alt }) => (
+            <figure key={photo}>
+              <img src={photo} alt={alt} loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+              <blockquote className="mt-4">“{quote}”</blockquote>
+              <figcaption className="mt-2 font-medium text-maroon">{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       <ul className="mt-10 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
         {tiles.map((p) => (
           <li key={p.id}>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
@@ -7,6 +7,7 @@ import { formatPrice } from "../utils/currency.js";
 import { trackViewItem, trackAddToCart } from "../utils/analytics.js";
 import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image.js";
 import QuantitySelector from "../components/QuantitySelector.jsx";
+import { SaveButton } from "../components/SaveButton.jsx";
 import ProductGrid from "../components/ProductGrid.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 import NotFound from "./NotFound.jsx";
@@ -16,7 +17,9 @@ export default function ProductPage() {
   const { findProduct, products, categoriesBySlug, loading } = useCatalog();
   const product = findProduct(productId);
   const { add } = useCart();
+  useEffect(() => { setQty(1); setAdded(false); }, [productId]);
   const [qty, setQty] = useState(1);
+  const photos = useRef(null);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
@@ -46,7 +49,10 @@ export default function ProductPage() {
         <Link to={`/category/${cat.slug}`} className="hover:text-maroon">{cat.name}</Link>
       </nav>
       <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
-        <div className="relative overflow-hidden rounded-lg bg-sand">
+        <div className="relative self-start overflow-hidden rounded-2xl bg-sand">
+          <div ref={photos} className="flex snap-x snap-mandatory overflow-x-auto" aria-label="Product photo and close-up" tabIndex={0}>
+          {[false, true].map(zoom => (
+            <div key={String(zoom)} className="w-full shrink-0 snap-start overflow-hidden">
           <img
             {...getResponsiveImageProps(product.image, "(max-width: 767px) 92vw, 46vw")}
             onError={(e) => {
@@ -56,7 +62,8 @@ export default function ProductPage() {
                 e.currentTarget.src = resolveFallbackImageUrl(product.image);
               }
             }}
-            alt={`${product.name}${product.code ? ` (${product.code})` : ""} - Shriva Jewels ${cat ? cat.name : "fashion jewellery"}`}
+            style={zoom ? { transform: "scale(1.65)" } : undefined}
+            alt={`${zoom ? "Close-up of " : ""}${product.name}${product.code ? ` (${product.code})` : ""} - Shriva Jewels ${cat ? cat.name : "fashion jewellery"}`}
             width="800"
             height="1067"
             fetchPriority="high"
@@ -64,6 +71,16 @@ export default function ProductPage() {
             className={`aspect-[3/4] w-full object-cover transition-all ${!isAvailable ? "opacity-85 saturate-[0.85]" : ""
               }`}
           />
+            </div>
+          ))}
+          </div>
+          <button className="w-full bg-lilac py-3 text-sm font-medium text-maroon-deep hover:bg-blush"
+            onClick={() => {
+              const el = photos.current;
+              el.scrollLeft = el.scrollLeft > el.clientWidth / 2 ? 0 : el.clientWidth;
+            }}>
+            Tap or swipe to switch views ↔
+          </button>
           {!isAvailable && (
             <div className="absolute inset-0 flex items-center justify-center bg-black/25 backdrop-blur-[1px]">
               <span className="rounded-full border border-sand/40 bg-maroon-deep/90 px-5 py-2 text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-cream shadow-md">
@@ -71,6 +88,7 @@ export default function ProductPage() {
               </span>
             </div>
           )}
+          <SaveButton product={product} />
         </div>
         <div className="md:pt-6">
           <Link to={`/category/${cat.slug}`} className="eyebrow hover:text-maroon">{cat.name}</Link>
@@ -94,7 +112,7 @@ export default function ProductPage() {
           {product.description && (
             <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/85">{product.description}</p>
           )}
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <div className={isAvailable ? "purchase-bar" : "mt-6"}>
             {isAvailable ? (
               <>
                 <QuantitySelector value={qty} onChange={setQty} />
@@ -107,7 +125,7 @@ export default function ProductPage() {
                     setAdded(true);
                   }}
                 >
-                  Add to Cart
+                  {added ? "Added ✓" : "Add to Bag"}
                 </button>
               </>
             ) : (
@@ -139,7 +157,7 @@ export default function ProductPage() {
       </div>
       {related.length > 0 && (
         <section className="mt-20" aria-labelledby="rel-h">
-          <h2 id="rel-h" className="text-3xl sm:text-4xl">You may also like</h2>
+          <h2 id="rel-h" className="text-3xl sm:text-4xl">Complete Your Look</h2>
           <div className="mt-8"><ProductGrid products={related} /></div>
         </section>
       )}

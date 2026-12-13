@@ -3,7 +3,7 @@ import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image
 
 export default function CategoryCard({ category }) {
   return (
-    <Link to={`/category/${category.slug}`} className="group relative block overflow-hidden rounded-lg bg-sand">
+    <Link to={`/category/${category.slug}`} className="group block w-24 text-center sm:w-32 lg:w-40">
       <img
         {...getResponsiveImageProps(category.image, "(max-width: 639px) 46vw, (max-width: 1023px) 31vw, 24vw")}
         onError={(e) => {
@@ -18,12 +18,9 @@ export default function CategoryCard({ category }) {
         decoding="async"
         width="800"
         height="1067"
-        className="aspect-[3/4] w-full object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-105"
+        className="aspect-square rounded-full border-4 border-cream ring-2 ring-blush group-hover:ring-maroon w-full object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-105"
       />
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 pt-14 text-cream">
-        <h3 className="font-display text-2xl !text-cream">{category.name}</h3>
-        <p className="mt-0.5 text-xs text-cream/90">{category.description}</p>
-      </div>
+      <h3 className="mt-3 font-sans text-sm font-semibold sm:text-base">{category.name}</h3>
     </Link>
   );
 }

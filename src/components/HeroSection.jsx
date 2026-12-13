@@ -16,7 +16,7 @@ export default function HeroSection() {
 
       {/* Christmas Festive Marquee Bar */}
       <div
-        className="w-full bg-[#1b0a05] text-[#f4e8dc] border-y border-[#3d160c] overflow-hidden py-2.5 sm:py-3 text-xs sm:text-sm tracking-widest uppercase font-medium"
+        className="w-full bg-maroon-deep text-cream overflow-hidden py-2.5 sm:py-3 text-xs sm:text-sm tracking-widest uppercase font-medium"
         role="region"
         aria-label="Christmas festive greetings marquee"
       >

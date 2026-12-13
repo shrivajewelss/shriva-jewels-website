@@ -307,7 +307,7 @@ export default function BookingForm({ onNameChange }) {
                   ? "Saving Order…"
                   : lines.some((l) => l.product?.inStock === false)
                     ? "Remove Unavailable Items to Book"
-                    : "Request for Booking"}
+                    : <><MessageCircle size={19} aria-hidden="true" /> Book on WhatsApp</>}
               </button>
             </form>
             );

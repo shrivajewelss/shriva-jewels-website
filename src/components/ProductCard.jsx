@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { SaveButton } from "./SaveButton.jsx";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { formatPrice } from "../utils/currency.js";
@@ -23,10 +24,10 @@ export default function ProductCard({ product, priority = false }) {
   };
 
   return (
-    <article className="group flex flex-col">
+    <article className="group relative flex h-full flex-col">
       <Link
         to={href}
-        className="relative block overflow-hidden rounded-lg bg-sand"
+        className="relative block overflow-hidden rounded-2xl bg-sand"
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -58,17 +59,21 @@ export default function ProductCard({ product, priority = false }) {
             </span>
           </div>
         )}
+        {isAvailable && product.badge && (
+          <span className={product.badge === "Fresh drop" ? "product-tag bg-lilac" : "product-tag bg-blush"}>{product.badge}</span>
+        )}
       </Link>
+      <SaveButton product={product} />
       <div className="mt-3 flex flex-1 flex-col">
-        <h3 className="mt-1 font-display text-lg leading-snug text-ink">
+        <h3 className="mt-1 font-sans text-base font-medium leading-snug text-ink">
           <Link to={href} className="hover:text-maroon">
             {product.name}
             <span className="sr-only">, view details</span>
           </Link>
         </h3>
-        <div className="mt-1 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <p className="text-sm font-medium text-maroon">{formatPrice(product.price)}</p>
+        <div className="mt-auto flex flex-wrap pt-1 items-center justify-between gap-2">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <p className="text-lg font-bold text-ink">{formatPrice(product.price)}</p>
             {product.originalPrice != null && (
               <p className="text-xs text-muted line-through">{formatPrice(product.originalPrice)}</p>
             )}
@@ -83,10 +88,10 @@ export default function ProductCard({ product, priority = false }) {
           <button
             type="button"
             onClick={onAdd}
-            className="btn btn-outline mt-3 h-10 w-full text-[13px]"
-            aria-label={`Add ${product.name} to cart`}
+            className="btn btn-primary mt-3 w-full px-2"
+            aria-label={`Add ${product.name} to bag`}
           >
-            {added ? "Added ✓" : "Add to Cart"}
+            {added ? "Added ✓" : "Quick add"}
           </button>
         ) : (
           <button
@@ -95,7 +100,7 @@ export default function ProductCard({ product, priority = false }) {
             className="btn btn-outline mt-3 h-10 w-full text-[13px] border-line text-muted opacity-60 cursor-not-allowed hover:bg-transparent hover:text-muted hover:border-line"
             aria-label={`${product.name} is currently unavailable`}
           >
-            Currently Unavailable
+            Sold out
           </button>
         )}
         <span className="sr-only" role="status" aria-live="polite">

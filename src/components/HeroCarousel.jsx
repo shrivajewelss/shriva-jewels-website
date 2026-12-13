@@ -13,9 +13,10 @@ export const HERO_SLIDES = [
     id: "everyday-elegance",
     image: "/images/hero/hero-slide-3.webp",
     alt: "Shriva Jewels Elegant Everyday Jewellery Collection - delicate gold necklace and earrings",
-    title: "Elegance in Every Detail",
-    subtitle: "Discover jewellery that makes every moment special.",
-    ctaText: "Explore Collection",
+    eyebrow: "Shriva Jewels",
+    title: "Your everyday shine.",
+    subtitle: "Anti-tarnish jewellery for days that turn into nights.",
+    ctaText: "Shop all jewellery",
     ctaLink: "/products",
     focalClass: "hero-focal-1",
     overlayGradient:
@@ -32,7 +33,7 @@ export const HERO_SLIDES = [
     ctaLink: "/products",
     focalClass: "hero-focal-2",
     overlayGradient:
-      "bg-gradient-to-t from-[#1b0905]/90 via-[#1b0905]/40 via-35% to-transparent sm:bg-gradient-to-r sm:from-[#1b0905]/80 sm:via-[#1b0905]/35 sm:to-transparent",
+      "bg-gradient-to-t from-[#301021]/90 via-[#301021]/40 via-35% to-transparent sm:bg-gradient-to-r sm:from-[#301021]/80 sm:via-[#301021]/35 sm:to-transparent",
   },
   {
     id: "floral-collection",
@@ -51,14 +52,14 @@ export const HERO_SLIDES = [
     id: "signature-collection",
     image: "/images/hero/hero-slide-4.webp",
     alt: "Shriva Jewels Signature Collection - high jewellery statement collar and chandelier earrings",
-    eyebrow: "Haute Joaillerie",
+    eyebrow: "Main Character Energy",
     title: "Designed to Make You Shine",
     subtitle: "Find the perfect piece that reflects your personality.",
     ctaText: "Shop Now",
     ctaLink: "/products",
     focalClass: "hero-focal-4",
     overlayGradient:
-      "bg-gradient-to-t from-[#200705]/90 via-[#200705]/40 via-35% to-transparent sm:bg-gradient-to-r sm:from-[#200705]/85 sm:via-[#200705]/40 sm:to-transparent",
+      "bg-gradient-to-t from-[#301021]/90 via-[#301021]/40 via-35% to-transparent sm:bg-gradient-to-r sm:from-[#301021]/85 sm:via-[#301021]/40 sm:to-transparent",
   },
 ];
 
@@ -211,17 +212,17 @@ export default function HeroCarousel({
                 <div className="container-page w-full pb-9 sm:pb-0">
                   <div className="max-w-[290px] xs:max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl text-left pl-0.5 sm:pl-2">
                     {/* Eyebrow / Campaign Tag */}
-                    <p className="inline-flex items-center gap-1.5 text-[9px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#e8c89b] mb-1 sm:mb-2.5 drop-shadow">
+                    <p className="inline-flex items-center gap-1.5 text-[9px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#FFD6E2] mb-1 sm:mb-2.5 drop-shadow">
                       <span>{slide.eyebrow}</span>
                     </p>
 
                     {/* Heading */}
-                    <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white tracking-tight leading-[1.2] font-display drop-shadow-lg">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white tracking-tight leading-[1.2] font-display drop-shadow-lg">
                       {slide.title}
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="mt-1 sm:mt-2.5 text-[11px] sm:text-sm md:text-base text-cream/90 font-light leading-relaxed max-w-[270px] sm:max-w-md drop-shadow line-clamp-2 sm:line-clamp-none">
+                    <p className="mt-1 sm:mt-2.5 text-sm md:text-base text-white leading-relaxed max-w-[270px] sm:max-w-md drop-shadow line-clamp-2 sm:line-clamp-none">
                       {slide.subtitle}
                     </p>
 
@@ -230,7 +231,7 @@ export default function HeroCarousel({
                       <Link
                         to={slide.ctaLink}
                         tabIndex={isActive ? undefined : -1}
-                        className="group inline-flex items-center gap-2 rounded-full bg-cream px-5 sm:px-8 py-2 sm:py-3 text-[11px] sm:text-sm font-medium tracking-widest uppercase text-maroon hover:bg-white hover:text-maroon-deep transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98]"
+                        className="group btn border-transparent bg-blush text-maroon-deep hover:bg-white"
                       >
                         <span>{slide.ctaText}</span>
                         <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 text-maroon transition-transform duration-300 group-hover:translate-x-1" />

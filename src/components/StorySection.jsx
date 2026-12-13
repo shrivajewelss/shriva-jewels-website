@@ -24,7 +24,7 @@ export default function StorySection() {
           <div className="aspect-[4/5] w-full rounded-lg bg-cream/60" aria-hidden="true" />
         )}
         <div>
-          <p className="eyebrow">Our story</p>
+          <p className="eyebrow">Meet Shriva</p>
           <h2 className="mt-3 text-4xl sm:text-5xl">Made to make you feel special</h2>
           <p className="mt-5 max-w-lg leading-relaxed text-ink/80">
             Shriva Jewels brings together delicate everyday pieces and eye-catching statement styles — from dainty pendants and charm anklets to stone-set rings and ear cuffs. Every piece is chosen to help you express your style, whatever the moment.

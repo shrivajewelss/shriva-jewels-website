@@ -31,7 +31,7 @@ export default function Footer() {
   const li = "text-sm text-cream/80 transition-colors hover:text-white hover:underline underline-offset-4";
 
   return (
-    <footer className="on-dark mt-24 bg-maroon text-cream">
+    <footer className="on-dark mt-24 bg-maroon-deep text-cream">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.4fr]">
         <div>
           <img

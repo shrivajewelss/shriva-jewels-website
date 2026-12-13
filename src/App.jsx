@@ -2,7 +2,7 @@
 import React, { Suspense, lazy } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
-// Components
+import Wishlist from "./components/Wishlist.jsx";
 import GoogleAnalytics from "./components/GoogleAnalytics.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -70,6 +70,7 @@ export default function App() {
             element={<ProductPage />}
           />
 
+          <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/cart" element={<CartPage />} />
 
           <Route

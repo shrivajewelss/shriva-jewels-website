@@ -25,7 +25,7 @@ export default function WhatsAppButton({ lines, subtotal, name, className = "btn
       rel="noopener noreferrer"
       className={className}
     >
-      <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" /> Message us on WhatsApp instead
+      <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" /> Order on WhatsApp
     </a>
   );
 }

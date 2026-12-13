@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Image, Menu, ShoppingBag } from "lucide-react";
+import { Heart, Menu, ShoppingBag } from "lucide-react";
+import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import MobileMenu from "./MobileMenu.jsx";
+import { useSaved } from "./SaveButton.jsx";
 import HeaderSearch from "./HeaderSearch.jsx";
 
 export const navLinks = [
@@ -12,18 +14,15 @@ export const navLinks = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const saved = useSaved();
   const { count } = useCart();
 
-  const link = ({ isActive }) =>
-    `relative py-1 text-[15px] font-medium tracking-wide transition-colors hover:text-maroon after:absolute after:inset-x-0 after:-bottom-1 after:h-[1.5px] after:origin-left after:bg-maroon after:transition-transform after:duration-300 ${isActive
-      ? "text-maroon font-semibold after:scale-x-100"
-      : "text-ink/90 after:scale-x-0 hover:after:scale-x-100"
-    }`;
+  const { categories } = useCatalog();
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
-        <div className="container-page flex h-16 items-center justify-between gap-3 sm:h-20 md:grid md:grid-cols-[1fr_auto_1fr]">
+      <header className="gold-header sticky top-0 z-40 bg-cream">
+        <div className="gold-bar">
           {/* Left Column: Mobile Hamburger & Logo */}
           <div className="flex items-center justify-start gap-2 sm:gap-3">
             <button
@@ -37,30 +36,18 @@ export default function Header() {
               <Menu size={24} strokeWidth={1.5} />
             </button>
             <Link to="/" aria-label="Shriva Jewels — home" className="shrink-0">
-              <img
-                src="/brand/shriva-logo.webp"
-                srcSet="/brand/shriva-logo-180w.webp 180w, /brand/shriva-logo.webp 280w"
-                sizes="(max-width: 767px) 86px, 97px"
-                alt="Shriva Jewels - Fashion Jewellery Brand Logo"
-                width="280"
-                height="162"
-                className="h-10 w-auto aspect-[280/162] sm:h-12 md:h-14"
-              />
+              <img className="gold-logo" src="/brand/shriva-wordmark.png" width="1859" height="846" alt="" />
             </Link>
           </div>
 
-          {/* Center Column: Exactly 2 Links — Shop All and About Us */}
-          <nav aria-label="Main" className="hidden md:flex items-center justify-center gap-8 lg:gap-12">
-            {navLinks.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.end} className={link}>
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
+          <p className="gold-tagline">Little luxuries, every day.</p>
 
           {/* Right Column: Search Bar and Cart Icon */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3">
+          <div className="flex items-center justify-end gap-0 sm:gap-3">
             <HeaderSearch />
+            <Link to="/wishlist" aria-label={"Wishlist, " + saved.length + " saved"} className="grid h-10 w-10 place-items-center text-maroon">
+              <Heart size={22} fill={saved.length ? "#DD9E51" : "none"} />
+            </Link>
             <Link
               to="/cart"
               className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-full text-maroon hover:bg-sand/60 transition-colors shrink-0"
@@ -78,6 +65,11 @@ export default function Header() {
             </Link>
           </div>
         </div>
+        <nav className="gold-nav" aria-label="Main">
+          <NavLink to="/products">Shop All</NavLink>
+          {categories.map(c => <NavLink key={c.slug} to={"/category/" + c.slug}>{c.name}</NavLink>)}
+          <NavLink to="/about">About</NavLink>
+        </nav>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} />
     </>

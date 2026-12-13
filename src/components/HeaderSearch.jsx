@@ -123,17 +123,23 @@ export default function HeaderSearch() {
       </button>
 
       {/* Desktop Search Bar (md and up) */}
-      <div className="hidden md:block relative w-44 lg:w-60">
+      <div className="gold-search hidden md:block relative w-10">
         <form
           onSubmit={handleSubmit}
           className="relative flex h-10 w-full items-center rounded-full border border-line bg-white/90 transition-all focus-within:border-maroon focus-within:bg-white focus-within:ring-1 focus-within:ring-maroon"
         >
           <button
             type="submit"
+            onClick={e => {
+              if (!query.trim()) {
+                e.preventDefault();
+                desktopInputRef.current?.focus();
+              }
+            }}
             aria-label="Submit search"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:text-maroon transition-colors"
           >
-            <Search size={15} strokeWidth={1.8} />
+            <Search size={21} strokeWidth={1.8} />
           </button>
           <input
             ref={desktopInputRef}
@@ -170,7 +176,7 @@ export default function HeaderSearch() {
 
         {/* Desktop Live Results Dropdown */}
         {dropdownOpen && term && (
-          <div className="absolute right-0 top-full z-50 mt-2 w-80 lg:w-96 rounded-2xl border border-line bg-[#faf5ee] p-2 shadow-2xl">
+          <div className="absolute right-0 top-full z-50 mt-2 w-80 lg:w-96 rounded-2xl border border-line bg-cream p-2 shadow-2xl">
             <div className="flex items-center justify-between px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-muted">
               <span>Pieces</span>
               <span>
@@ -247,7 +253,7 @@ export default function HeaderSearch() {
 
       {/* Mobile Slide-down search bar (< md) */}
       {mobileSearchOpen && (
-        <div className="fixed inset-x-0 top-16 z-40 border-b border-line bg-[#faf5ee] px-4 py-3 shadow-lg md:hidden">
+        <div className="fixed inset-x-0 top-16 z-40 border-b border-line bg-cream px-4 py-3 shadow-lg md:hidden">
           <form onSubmit={handleSubmit} className="relative flex items-center">
             <button
               type="submit"

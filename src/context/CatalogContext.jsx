@@ -15,7 +15,7 @@ function mapSupabaseCatalog(rawCategories = [], rawProducts = []) {
 
   const categoryById = Object.fromEntries(mappedCategories.map((c) => [c.id, c]));
 
-  const mappedProducts = rawProducts.map((p) => {
+  const mappedProducts = rawProducts.map((p, index) => {
     const cat = categoryById[p.category_id];
     const basePrice = Number(p.price) || 0;
     const salePrice = p.sale_price != null ? Number(p.sale_price) : null;
@@ -39,6 +39,7 @@ function mapSupabaseCatalog(rawCategories = [], rawProducts = []) {
       category_id: p.category_id,
       image: p.image_url || "",
       isFeatured: Boolean(p.is_featured),
+      badge: index < 4 ? "Fresh drop" : p.is_featured ? "Our pick" : null,
       units: p.units ?? 0,
       inStock: (p.units ?? 0) > 0,
       created_at: p.created_at,

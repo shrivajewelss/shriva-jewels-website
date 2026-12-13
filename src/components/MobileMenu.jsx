@@ -119,7 +119,7 @@ export default function MobileMenu({ open, onClose }) {
         aria-modal="true"
         aria-label="Navigation Menu"
         tabIndex={-1}
-        className={`fixed inset-y-0 left-0 z-[101] flex w-[85%] max-w-sm flex-col bg-[#faf5ee] shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 left-0 z-[101] flex w-[85%] max-w-sm flex-col bg-cream shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
