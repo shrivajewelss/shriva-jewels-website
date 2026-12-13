@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Plus, Edit2, Archive, Trash2, Search, Image as ImageIcon } from "lucide-react";
+import { uploadToMediaLibrary } from "../services/media.js";
+import { readPhotos, writePhotos, maxPhotos } from "../utils/productImages.js";
 import DataTable from "../components/DataTable.jsx";
 import Modal from "../components/Modal.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
@@ -48,6 +50,41 @@ export default function Products() {
   const [mediaPickerOpen, setMediaPickerOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState(null);
+
+  const [uploading, setUploading] = useState(false);
+  const [photoError, setPhotoError] = useState("");
+  const photos = readPhotos(formData.image_url);
+  const busy = saving || uploading;
+
+  function setPhotos(next) {
+    setPhotoError("");
+    setFormData(prev => ({ ...prev, image_url: writePhotos(next) }));
+  }
+
+  async function uploadPhotos(event) {
+    const files = Array.from(event.target.files);
+    event.target.value = "";
+    if (!files.length || busy) return;
+    if (files.length + photos.length > maxPhotos) {
+      setPhotoError("Select up to " + (maxPhotos - photos.length) + " more photos.");
+      return;
+    }
+    if (files.some(file => !file.type.startsWith("image/"))) {
+      setPhotoError("Only image files are supported.");
+      return;
+    }
+    setUploading(true);
+    setPhotoError("");
+    try {
+      const { uploaded, failed } = await uploadToMediaLibrary(files);
+      setPhotos([...photos, ...uploaded.map(item => item.url)]);
+      setPhotoError(failed.map(item => item.name + " — " + item.error).join(", "));
+    } catch (error) {
+      setPhotoError(error.message);
+    } finally {
+      setUploading(false);
+    }
+  }
 
   // Delete / Archive Confirmation
   const [confirmModal, setConfirmModal] = useState({
@@ -97,6 +134,7 @@ export default function Products() {
       initialStock: 10,
     });
     setFormError(null);
+    setPhotoError("");
     setModalOpen(true);
   };
 
@@ -117,11 +155,13 @@ export default function Products() {
       initialStock: p.stock_quantity || 0,
     });
     setFormError(null);
+    setPhotoError("");
     setModalOpen(true);
   };
 
   const handleSave = async (e) => {
     e.preventDefault();
+    if (busy) return;
     if (!formData.name || !formData.sku || formData.price === "") {
       setFormError("Product name, SKU, and selling price are required.");
       return;
@@ -361,7 +401,7 @@ export default function Products() {
       {/* Add / Edit Product Modal */}
       <Modal
         isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
+        onClose={() => !busy && !mediaPickerOpen && setModalOpen(false)}
         title={editingProduct ? "Edit Product Details" : "Create New Jewellery Product"}
         maxWidth="max-w-3xl"
       >
@@ -501,32 +541,35 @@ export default function Products() {
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-muted mb-1">
-                Product Image (Media Library)
-              </label>
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  icon={ImageIcon}
-                  onClick={() => setMediaPickerOpen(true)}
-                  className="w-full justify-center"
-                >
-                  {formData.image_url ? "Change from Media Library" : "Select from Media Library"}
-                </Button>
-                {formData.image_url && (
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, image_url: "" })}
-                    className="shrink-0 rounded-lg border border-line px-3 py-2 text-xs font-medium text-muted hover:border-red-300 hover:text-red-700"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-            </div>
           </div>
+
+          <fieldset disabled={busy} className="space-y-3">
+            <legend className="text-sm font-medium text-ink">Product photos · {photos.length} / 4</legend>
+            <p className="text-xs text-muted">The first photo appears on product cards. Removing a photo here keeps it in the media library.</p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {photos.map((url, index) => (
+                <div key={url} className="overflow-hidden rounded-lg border border-line">
+                  <img src={url} alt={"Product photo " + (index + 1)} className="aspect-square w-full object-cover" />
+                  <div className="flex flex-wrap justify-between gap-2 p-2 text-xs">
+                    {index === 0 ? <strong>Cover</strong> : (
+                      <button type="button" className="text-maroon underline" onClick={() => setPhotos([url, ...photos.filter(p => p !== url)])}>Set cover</button>
+                    )}
+                    <button type="button" className="text-red-700" onClick={() => setPhotos(photos.filter(p => p !== url))}>Remove</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {photos.length < maxPhotos && (
+                <label className="relative cursor-pointer overflow-hidden rounded-lg bg-maroon px-4 py-2 text-sm text-cream focus-within:ring-2">
+                  {uploading ? "Uploading…" : "Upload photos"}
+                  <input type="file" accept="image/*" multiple className="absolute inset-0 w-full cursor-pointer opacity-0" onChange={uploadPhotos} />
+                </label>
+              )}
+              <Button variant="outline" icon={ImageIcon} onClick={() => setMediaPickerOpen(true)}>Media library</Button>
+            </div>
+            {photoError && <p role="alert" className="text-sm text-red-700">{photoError}</p>}
+          </fieldset>
 
           {!editingProduct && (
             <div>
@@ -556,22 +599,7 @@ export default function Products() {
             />
           </div>
 
-          {formData.image_url && (
-            <div className="flex items-center gap-3 rounded-lg border border-line/60 bg-cream/30 p-3">
-              <img
-                src={
-                  formData.image_url.startsWith("http") ||
-                  formData.image_url.startsWith("/") ||
-                  formData.image_url.startsWith("blob:")
-                    ? formData.image_url
-                    : `/${formData.image_url}`
-                }
-                alt="Product preview"
-                className="h-16 w-14 rounded-md object-cover border border-line bg-sand"
-              />
-              <p className="text-xs text-muted truncate flex-1">{formData.image_url}</p>
-            </div>
-          )}
+
 
           <div className="flex items-center gap-2 pt-2">
             <input
@@ -587,10 +615,10 @@ export default function Products() {
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t border-line">
-            <Button variant="outline" onClick={() => setModalOpen(false)}>
+            <Button variant="outline" disabled={busy} onClick={() => setModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" loading={saving}>
+            <Button type="submit" disabled={busy} loading={saving}>
               {editingProduct ? "Save Changes" : "Create Product"}
             </Button>
           </div>
@@ -615,8 +643,8 @@ export default function Products() {
       <MediaPickerModal
         isOpen={mediaPickerOpen}
         onClose={() => setMediaPickerOpen(false)}
-        selectedUrl={formData.image_url}
-        onSelect={(url) => setFormData((prev) => ({ ...prev, image_url: url }))}
+        selectedUrls={photos}
+        onSelect={setPhotos}
       />
     </div>
   );

@@ -5,7 +5,7 @@ import Modal from "./Modal.jsx";
 import { getMediaLibrary } from "../services/media.js";
 import { getOptimizedImageUrl } from "../services/cloudinary.js";
 
-export default function MediaPickerModal({ isOpen, onClose, selectedUrl = "", onSelect }) {
+export default function MediaPickerModal({ isOpen, onClose, selectedUrl = "", selectedUrls, onSelect }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -34,8 +34,14 @@ export default function MediaPickerModal({ isOpen, onClose, selectedUrl = "", on
     : items;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Select Image from Media Library" size="lg">
+    <Modal isOpen={isOpen} onClose={onClose} title={selectedUrls ? "Choose product photos" : "Select Image from Media Library"} size="lg">
       <div className="space-y-4">
+        {selectedUrls && (
+          <div className="flex items-center justify-between text-sm">
+            <span>{selectedUrls.length} of 4 selected · First photo is the cover</span>
+            <button type="button" className="rounded-lg bg-maroon px-4 py-2 text-white" onClick={onClose}>Done</button>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px]">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
@@ -47,14 +53,13 @@ export default function MediaPickerModal({ isOpen, onClose, selectedUrl = "", on
               className="w-full rounded-lg border border-line bg-white pl-9 pr-3 py-2 text-sm text-ink focus:border-maroon focus:outline-none"
             />
           </div>
-          <Link
-            to="/media"
+          {!selectedUrls && <Link to="/media"
             onClick={onClose}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-maroon hover:underline"
           >
             <span>Bulk Upload in Media Library</span>
             <ExternalLink size={13} />
-          </Link>
+          </Link>}
         </div>
 
         {error && (
@@ -82,16 +87,22 @@ export default function MediaPickerModal({ isOpen, onClose, selectedUrl = "", on
         ) : (
           <div className="grid max-h-[58vh] grid-cols-2 sm:grid-cols-4 gap-3 overflow-y-auto pr-1">
             {filtered.map((item) => {
-              const isSelected = selectedUrl === item.url;
+              const isSelected = selectedUrls ? selectedUrls.includes(item.url) : selectedUrl === item.url;
               return (
                 <button
                   key={item.id}
+                  disabled={selectedUrls?.length >= 4 && !isSelected}
+                  aria-pressed={isSelected}
                   type="button"
                   onClick={() => {
+                    if (selectedUrls) {
+                      onSelect(isSelected ? selectedUrls.filter(url => url !== item.url) : [...selectedUrls, item.url]);
+                      return;
+                    }
                     onSelect(item.url);
                     onClose();
                   }}
-                  className={`group relative overflow-hidden rounded-xl border text-left transition-all ${
+                  className={`group relative disabled:opacity-40 overflow-hidden rounded-xl border text-left transition-all ${
                     isSelected
                       ? "border-maroon ring-2 ring-maroon/30 bg-maroon/5"
                       : "border-line hover:border-maroon/60 bg-white"

@@ -1,3 +1,4 @@
+import { readPhotos } from "../utils/productImages.js";
 import { supabase } from "./supabase.js";
 import { logAdminActivity } from "./audit.js";
 
@@ -39,7 +40,7 @@ export async function getProducts({ search = "", categoryId = "", status = "" } 
 
   const formatted = (data || []).map((p) => ({
     ...p,
-    main_image: p.image_url || "/brand/shriva-logo.webp",
+    main_image: readPhotos(p.image_url)[0] || "/brand/shriva-logo.webp",
     stock_quantity: p.units ?? 0,
     low_stock_threshold: 5,
   }));
@@ -76,7 +77,7 @@ export async function getProductById(id) {
   return {
     data: {
       ...data,
-      main_image: data.image_url || "/brand/shriva-logo.webp",
+      main_image: readPhotos(data.image_url)[0] || "/brand/shriva-logo.webp",
       stock_quantity: data.units ?? 0,
       low_stock_threshold: 5,
     },

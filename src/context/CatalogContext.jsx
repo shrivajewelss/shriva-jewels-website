@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabase, isSupabaseConfigured } from "../lib/supabase.js";
 
+import { readPhotos } from "../../admin/src/utils/productImages.js";
+
 const CatalogContext = createContext(null);
 
 function mapSupabaseCatalog(rawCategories = [], rawProducts = []) {
@@ -22,6 +24,7 @@ function mapSupabaseCatalog(rawCategories = [], rawProducts = []) {
     const effectivePrice = salePrice != null ? salePrice : basePrice;
     // Use slug as the stable public-facing id so URLs, cart keys, and
     // server-side validation all stay consistent with the static fallback data.
+    const photos = readPhotos(p.image_url);
     const stableId = p.slug || p.id;
 
     return {
@@ -37,7 +40,8 @@ function mapSupabaseCatalog(rawCategories = [], rawProducts = []) {
       category: cat?.slug || "jewellery",
       categoryName: cat?.name || "Jewellery",
       category_id: p.category_id,
-      image: p.image_url || "",
+      image: photos[0] || "",
+      photos,
       isFeatured: Boolean(p.is_featured),
       badge: index < 4 ? "Fresh drop" : p.is_featured ? "Our pick" : null,
       units: p.units ?? 0,

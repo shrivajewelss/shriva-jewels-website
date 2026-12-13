@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { formatPrice } from "../utils/currency.js";
 import { trackViewItem, trackAddToCart } from "../utils/analytics.js";
-import { getResponsiveImageProps, resolveFallbackImageUrl } from "../utils/image.js";
+import ProductGallery from "../components/ProductGallery.jsx";
 import QuantitySelector from "../components/QuantitySelector.jsx";
-import { SaveButton } from "../components/SaveButton.jsx";
 import ProductGrid from "../components/ProductGrid.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 import NotFound from "./NotFound.jsx";
@@ -19,7 +18,6 @@ export default function ProductPage() {
   const { add } = useCart();
   useEffect(() => { setQty(1); setAdded(false); }, [productId]);
   const [qty, setQty] = useState(1);
-  const photos = useRef(null);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
@@ -48,56 +46,16 @@ export default function ProductPage() {
         <Link to="/products" className="hover:text-maroon">Products</Link> <span aria-hidden="true">/</span>{" "}
         <Link to={`/category/${cat.slug}`} className="hover:text-maroon">{cat.name}</Link>
       </nav>
-      <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
-        <div className="relative self-start overflow-hidden rounded-2xl bg-sand">
-          <div ref={photos} className="flex snap-x snap-mandatory overflow-x-auto" aria-label="Product photo and close-up" tabIndex={0}>
-          {[false, true].map(zoom => (
-            <div key={String(zoom)} className="w-full shrink-0 snap-start overflow-hidden">
-          <img
-            {...getResponsiveImageProps(product.image, "(max-width: 767px) 92vw, 46vw")}
-            onError={(e) => {
-              if (!e.currentTarget.dataset.fallback) {
-                e.currentTarget.dataset.fallback = "true";
-                e.currentTarget.removeAttribute("srcset");
-                e.currentTarget.src = resolveFallbackImageUrl(product.image);
-              }
-            }}
-            style={zoom ? { transform: "scale(1.65)" } : undefined}
-            alt={`${zoom ? "Close-up of " : ""}${product.name}${product.code ? ` (${product.code})` : ""} - Shriva Jewels ${cat ? cat.name : "fashion jewellery"}`}
-            width="800"
-            height="1067"
-            fetchPriority="high"
-            decoding="async"
-            className={`aspect-[3/4] w-full object-cover transition-all ${!isAvailable ? "opacity-85 saturate-[0.85]" : ""
-              }`}
-          />
-            </div>
-          ))}
-          </div>
-          <button className="w-full bg-lilac py-3 text-sm font-medium text-maroon-deep hover:bg-blush"
-            onClick={() => {
-              const el = photos.current;
-              el.scrollLeft = el.scrollLeft > el.clientWidth / 2 ? 0 : el.clientWidth;
-            }}>
-            Tap or swipe to switch views ↔
-          </button>
-          {!isAvailable && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/25 backdrop-blur-[1px]">
-              <span className="rounded-full border border-sand/40 bg-maroon-deep/90 px-5 py-2 text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-cream shadow-md">
-                Out of Stock
-              </span>
-            </div>
-          )}
-          <SaveButton product={product} />
-        </div>
-        <div className="md:pt-6">
+      <div className="mt-5 grid gap-6 md:grid-cols-[1.55fr_1fr] md:gap-8 lg:gap-14">
+        <ProductGallery key={JSON.stringify(product.photos)} product={product} />
+        <div className="self-start md:sticky md:top-40 md:pt-3">
           <Link to={`/category/${cat.slug}`} className="eyebrow hover:text-maroon">{cat.name}</Link>
-          <h1 className="mt-2 text-4xl sm:text-5xl">{product.name}</h1>
+          <h1 className="mt-2 text-4xl font-medium leading-tight lg:text-5xl">{product.name}</h1>
           {product.code ? (
             <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted">Product code · {product.code}</p>
           ) : null}
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <p className="font-display text-3xl text-maroon">{formatPrice(product.price)}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-b border-line pb-5">
+            <p className="text-2xl font-medium text-maroon">{formatPrice(product.price)}</p>
             {product.originalPrice != null && (
               <p className="font-display text-xl text-muted line-through">
                 {formatPrice(product.originalPrice)}
@@ -109,16 +67,14 @@ export default function ProductPage() {
               </span>
             )}
           </div>
-          {product.description && (
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/85">{product.description}</p>
-          )}
+
           <div className={isAvailable ? "purchase-bar" : "mt-6"}>
             {isAvailable ? (
               <>
                 <QuantitySelector value={qty} onChange={setQty} />
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn btn-primary flex-1 rounded-none"
                   onClick={() => {
                     add(product.id, qty);
                     trackAddToCart(product, qty);
@@ -148,11 +104,7 @@ export default function ProductPage() {
               </>
             )}
           </div>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-ink/80">
-            {isAvailable
-              ? "Add this piece to your bag and send a booking request on WhatsApp. We'll confirm availability and details with you directly."
-              : "This piece is currently unavailable. You may explore our other designs or contact us directly on WhatsApp to check when it will be back in stock."}
-          </p>
+
         </div>
       </div>
       {related.length > 0 && (
