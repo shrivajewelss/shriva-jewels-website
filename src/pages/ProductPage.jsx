@@ -6,6 +6,7 @@ import { usePageMeta } from "../hooks/usePageMeta.js";
 import { formatPrice } from "../utils/currency.js";
 import { trackViewItem, trackAddToCart } from "../utils/analytics.js";
 import ProductGallery from "../components/ProductGallery.jsx";
+import ProductBreadcrumbs from "../components/ProductBreadcrumbs.jsx";
 import QuantitySelector from "../components/QuantitySelector.jsx";
 import ProductGrid from "../components/ProductGrid.jsx";
 import LoadingState from "../components/LoadingState.jsx";
@@ -36,20 +37,17 @@ export default function ProductPage() {
   if (loading && !product) return <LoadingState label="Loading product…" />;
   if (!product) return <NotFound />;
 
-  const cat = categoriesBySlug[product.category] || { slug: "jewellery", name: "Jewellery" };
+  const cat = categoriesBySlug[product.category];
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
   const isAvailable = product.inStock !== false;
 
   return (
-    <div className="container-page pt-8 sm:pt-12" key={product.id}>
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link to="/products" className="hover:text-maroon">Products</Link> <span aria-hidden="true">/</span>{" "}
-        <Link to={`/category/${cat.slug}`} className="hover:text-maroon">{cat.name}</Link>
-      </nav>
+    <div className="container-page pt-3 sm:pt-6" key={product.id}>
+      <ProductBreadcrumbs category={cat} name={product.name} />
       <div className="mt-5 grid gap-6 md:grid-cols-[1.55fr_1fr] md:gap-8 lg:gap-14">
         <ProductGallery key={JSON.stringify(product.photos)} product={product} />
         <div className="self-start md:sticky md:top-40 md:pt-3">
-          <Link to={`/category/${cat.slug}`} className="eyebrow hover:text-maroon">{cat.name}</Link>
+          {cat?.slug && <Link to={`/category/${cat.slug}`} className="eyebrow hover:text-maroon">{cat.name}</Link>}
           <h1 className="mt-2 text-4xl font-medium leading-tight lg:text-5xl">{product.name}</h1>
           {product.code ? (
             <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted">Product code · {product.code}</p>
