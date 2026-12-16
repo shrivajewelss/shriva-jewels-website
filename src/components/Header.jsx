@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Heart, Menu, ShoppingBag } from "lucide-react";
 import { useCatalog } from "../context/CatalogContext.jsx";
@@ -9,11 +9,18 @@ import HeaderSearch from "./HeaderSearch.jsx";
 
 export const navLinks = [
   { to: "/products", label: "Shop all" },
-  { to: "/about", label: "About us" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setCompact(window.scrollY > 0);
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
   const saved = useSaved();
   const { count } = useCart();
 
@@ -21,7 +28,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="gold-header sticky top-0 z-40 bg-cream">
+      <header className="gold-header sticky top-0 z-40 bg-cream" data-compact={compact}>
         <div className="gold-bar">
           {/* Left Column: Mobile Hamburger & Logo */}
           <div className="flex items-center justify-start gap-2 sm:gap-3">
@@ -68,7 +75,6 @@ export default function Header() {
         <nav className="gold-nav" aria-label="Main">
           <NavLink to="/products">Shop All</NavLink>
           {categories.map(c => <NavLink key={c.slug} to={"/category/" + c.slug}>{c.name}</NavLink>)}
-          <NavLink to="/about">About</NavLink>
         </nav>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} />
