@@ -22,28 +22,28 @@ const supabaseUrl = (process.env.VITE_SUPABASE_URL || envFile.VITE_SUPABASE_URL 
 const supabaseKey = (process.env.VITE_SUPABASE_ANON_KEY || envFile.VITE_SUPABASE_ANON_KEY || "").trim();
 
 async function fetchSupabaseList(path) {
-  if (!supabaseUrl || !supabaseKey) return [];
-  try {
-    const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
+  const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`Catalogue request failed (HTTP ${res.status})`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error("Invalid catalogue response");
+  return data;
 }
 
-const [categories, products] = await Promise.all([
-  fetchSupabaseList("categories?select=slug&is_active=eq.true&order=sort_order.asc"),
-  fetchSupabaseList("products?select=id,slug&status=eq.active&order=created_at.desc"),
-]);
-
-const today = new Date().toISOString().split("T")[0];
+let categories, products;
+try {
+  if (!supabaseUrl || !supabaseKey) throw new Error("Missing Supabase configuration");
+  [categories, products] = await Promise.all([
+    fetchSupabaseList("categories?select=slug&is_active=eq.true&order=sort_order.asc"),
+    fetchSupabaseList("products?select=id,slug,updated_at,created_at&status=eq.active&order=created_at.desc"),
+  ]);
+} catch (error) {
+  if (!existsSync("public/sitemap.xml")) throw error;
+  console.warn("Keeping existing sitemap:", error.message);
+  process.exit(0);
+}
 
 const routes = [
   { path: "/", changefreq: "daily", priority: "1.0" },
@@ -56,6 +56,7 @@ const routes = [
   })),
   ...products.map((p) => ({
     path: `/product/${p.slug || p.id}`,
+    lastmod: (p.updated_at || p.created_at)?.slice(0, 10),
     changefreq: "weekly",
     priority: "0.7",
   })),
@@ -66,8 +67,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 ${routes
   .map(
     (r) => `  <url>
-    <loc>${site}${r.path}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${site}${r.path}</loc>${r.lastmod ? `\n    <lastmod>${r.lastmod}</lastmod>` : ""}
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`

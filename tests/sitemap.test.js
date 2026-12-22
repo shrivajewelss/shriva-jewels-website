@@ -12,7 +12,11 @@ test("sitemap.xml exists, is valid xml, and references https://www.shriva.store"
   assert.ok(content.includes("<loc>https://www.shriva.store/products</loc>"));
   assert.ok(content.includes("<loc>https://www.shriva.store/about</loc>"));
   assert.ok(content.includes("<loc>https://www.shriva.store/category/earrings</loc>"));
-  assert.ok(content.includes("<loc>https://www.shriva.store/product/p65</loc>"));
+  const products = [...content.matchAll(/<loc>https:\/\/www\.shriva\.store\/product\/([^<]+)<\/loc>/g)]
+    .map((match) => match[1]);
+  assert.ok(products.length > 0);
+  assert.equal(new Set(products).size, products.length);
+  assert.ok(products.every((slug) => !/[\s?#/]/.test(slug)));
 
   // No relative or empty loc tags
   assert.ok(!content.includes("<loc>/</loc>"));
