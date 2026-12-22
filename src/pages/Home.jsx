@@ -15,8 +15,8 @@ const collections = [
 
 function Piece({ item }) {
   return (
-    <Link className="gold-piece" to={"/product/" + item.id}>
-      <div><img {...getResponsiveImageProps(item.image, "(max-width: 599px) 46vw, 24vw")} alt="" loading="lazy" /></div>
+    <Link className="gold-piece" to={"/product/" + item.slug}>
+      <div><img {...getResponsiveImageProps(item.image, "(max-width: 599px) 46vw, 24vw")} alt={item.name} loading="lazy" /></div>
       <span>{item.name}</span>
       <small>{formatPrice(item.price)}</small>
     </Link>
@@ -94,7 +94,7 @@ export default function Home() {
       </Link>
       {edit.length === 5 && (
         <section className="gold-edit" aria-label="The Golden Hour edit">
-          <Link to={"/product/" + edit[0].id}>
+          <Link to={"/product/" + edit[0].slug}>
             <img {...getResponsiveImageProps(edit[0].image, "50vw")} alt={edit[0].name} loading="lazy" />
             <h2>Golden Hour <em>Edit</em></h2>
           </Link>

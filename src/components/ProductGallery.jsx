@@ -10,6 +10,7 @@ export default function ProductGallery({ product }) {
   const viewer = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const multiple = images.length > 1;
+  const photoAlt = i => multiple ? product.name + " (photo " + (i + 1) + " of " + images.length + ")" : product.name;
   const control = "grid h-11 w-11 place-items-center rounded-full bg-cream text-maroon shadow-sm";
 
   function goTo(index) {
@@ -30,7 +31,7 @@ export default function ProductGallery({ product }) {
             aria-label={"Enlarge photo " + (i + 1) + " of " + images.length}
             onClick={() => { goTo(i); setExpanded(true); viewer.current.showModal(); }}>
             <img {...getResponsiveImageProps(url, "(max-width: 767px) 100vw, " + (multiple ? "30vw" : "55vw"))}
-              alt={product.name + " — " + (i + 1)} fetchPriority={i ? "auto" : "high"}
+              alt={photoAlt(i)} fetchPriority={i ? "auto" : "high"}
               className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <Expand aria-hidden size={18} className="absolute bottom-4 right-4 text-white drop-shadow-md" />
           </button>
@@ -52,7 +53,7 @@ export default function ProductGallery({ product }) {
           if (e.key === "ArrowLeft") goTo(current - 1);
           if (e.key === "ArrowRight") goTo(current + 1);
         }}>
-        {expanded && <img src={images[current]} alt={product.name} className="h-[85dvh] w-[92vw] object-contain" />}
+        {expanded && <img src={images[current]} alt={photoAlt(current)} className="h-[85dvh] w-[92vw] object-contain" />}
         <button className={control + " absolute right-3 top-3"} aria-label="Close" onClick={() => viewer.current.close()}><X /></button>
         {multiple && (
           <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-4">

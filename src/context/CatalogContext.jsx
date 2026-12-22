@@ -1,3 +1,4 @@
+import { publicSlug } from "../utils/productSeo.js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabase, isSupabaseConfigured } from "../lib/supabase.js";
 
@@ -22,15 +23,13 @@ function mapSupabaseCatalog(rawCategories = [], rawProducts = []) {
     const basePrice = Number(p.price) || 0;
     const salePrice = p.sale_price != null ? Number(p.sale_price) : null;
     const effectivePrice = salePrice != null ? salePrice : basePrice;
-    // Use slug as the stable public-facing id so URLs, cart keys, and
-    // server-side validation all stay consistent with the static fallback data.
     const photos = readPhotos(p.image_url);
     const stableId = p.slug || p.id;
 
     return {
       id: stableId,
       _uuid: p.id,
-      slug: p.slug || stableId,
+      slug: publicSlug(stableId),
       name: p.name,
       code: p.sku || "",
       sku: p.sku || "",

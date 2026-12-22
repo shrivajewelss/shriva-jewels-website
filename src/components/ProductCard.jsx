@@ -11,7 +11,7 @@ export default function ProductCard({ product, priority = false }) {
   const [added, setAdded] = useState(false);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
-  const href = `/product/${product.id}`;
+  const href = `/product/${product.slug || product.id}`;
   const isAvailable = product.inStock !== false;
 
   const onAdd = () => {
@@ -40,7 +40,7 @@ export default function ProductCard({ product, priority = false }) {
               e.currentTarget.src = resolveFallbackImageUrl(product.image);
             }
           }}
-          alt={`${product.name} - Shriva Jewels ${product.category || "fashion jewellery"}`}
+          alt={product.name}
           width="800"
           height="1067"
           loading={priority ? "eager" : "lazy"}

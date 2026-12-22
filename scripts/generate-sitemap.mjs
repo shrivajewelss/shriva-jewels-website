@@ -1,4 +1,6 @@
-// Writes public/sitemap.xml and public/robots.txt from live Supabase catalogue. Runs automatically before `npm run build`.
+import { publicSlug } from "../src/utils/productSeo.js";
+import { renderProductPages } from "./product-pages.mjs";
+import { copyFileSync } from "node:fs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 function loadEnvFile() {
@@ -37,10 +39,10 @@ try {
   if (!supabaseUrl || !supabaseKey) throw new Error("Missing Supabase configuration");
   [categories, products] = await Promise.all([
     fetchSupabaseList("categories?select=slug&is_active=eq.true&order=sort_order.asc"),
-    fetchSupabaseList("products?select=id,slug,updated_at,created_at&status=eq.active&order=created_at.desc"),
+    fetchSupabaseList("products?select=id,slug,name,sku,price,sale_price,units,image_url,updated_at,created_at&status=eq.active&order=created_at.desc"),
   ]);
 } catch (error) {
-  if (!existsSync("public/sitemap.xml")) throw error;
+  if (process.argv.includes("--dist") || !existsSync("public/sitemap.xml")) throw error;
   console.warn("Keeping existing sitemap:", error.message);
   process.exit(0);
 }
@@ -55,7 +57,7 @@ const routes = [
     priority: "0.8",
   })),
   ...products.map((p) => ({
-    path: `/product/${p.slug || p.id}`,
+    path: `/product/${publicSlug(p.slug || p.id)}`,
     lastmod: (p.updated_at || p.created_at)?.slice(0, 10),
     changefreq: "weekly",
     priority: "0.7",
@@ -83,3 +85,8 @@ writeFileSync(
 );
 
 console.log(`sitemap.xml: ${routes.length} URLs generated for ${site}`);
+
+if (process.argv.includes("--dist")) {
+  renderProductPages(products, site);
+  for (const file of ["sitemap.xml", "robots.txt"]) copyFileSync("public/" + file, "dist/" + file);
+}

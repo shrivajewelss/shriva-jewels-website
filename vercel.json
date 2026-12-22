@@ -8,6 +8,331 @@
       "source": "/shop",
       "destination": "/products",
       "permanent": true
+    },
+    {
+      "source": "/product/lotus-gold-v-bar-pendant-necklace",
+      "destination": "/product/gold-tone-v-bar-pendant-necklace-with-round-stone",
+      "permanent": true
+    },
+    {
+      "source": "/product/fine-gold-botanical-pendant-necklace",
+      "destination": "/product/gold-tone-leaf-pendant-necklace-with-teardrop",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-gold-lariat-necklace",
+      "destination": "/product/gold-tone-y-lariat-necklace-with-twin-drops",
+      "permanent": true
+    },
+    {
+      "source": "/product/matching-apple-leaf-gold-studs",
+      "destination": "/product/apple-stud-earrings-with-gold-tone-leaves",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-emerald-lariat-necklace",
+      "destination": "/product/emerald-green-y-lariat-necklace-with-square-pendant",
+      "permanent": true
+    },
+    {
+      "source": "/product/rounded-square-hoops",
+      "destination": "/product/rounded-rectangle-hoop-earrings-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-flower-necklace-with-four-black-beads",
+      "destination": "/product/floral-mangalsutra-necklace-with-black-beads",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-chain-necklace-with-sparkling-pendant",
+      "destination": "/product/gold-tone-vertical-bar-pendant-necklace",
+      "permanent": true
+    },
+    {
+      "source": "/product/crystal-drop-anklet",
+      "destination": "/product/crystal-drop-chain-anklet",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-gold-heart-pendant-necklace",
+      "destination": "/product/heart-pendant-necklace-with-round-stone-accent",
+      "permanent": true
+    },
+    {
+      "source": "/product/black-bead-necklace",
+      "destination": "/product/black-bead-necklace-with-gold-tone-heart-pendant",
+      "permanent": true
+    },
+    {
+      "source": "/product/sparkling-gold-diamond-accent-chain-bracelet",
+      "destination": "/product/gold-tone-chain-bracelet-with-round-stone-row",
+      "permanent": true
+    },
+    {
+      "source": "/product/marquise-gold-earrings",
+      "destination": "/product/marquise-leaf-stud-earrings-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-y-lariat-necklace-with-heart-charms",
+      "destination": "/product/heart-charm-y-lariat-necklace-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/ruby-floral-ring",
+      "destination": "/product/ruby-red-floral-halo-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-gold-butterfly-pendant-necklace",
+      "destination": "/product/butterfly-pendant-necklace-with-stone-drop",
+      "permanent": true
+    },
+    {
+      "source": "/product/four-point-star-gold-bangle",
+      "destination": "/product/gold-tone-star-bangle-with-round-stones",
+      "permanent": true
+    },
+    {
+      "source": "/product/polished-gold-square-hoops",
+      "destination": "/product/gold-tone-square-hoop-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/product/layered-gold-heart-necklace",
+      "destination": "/product/layered-heart-pendant-necklace-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/sparkling-gold-ear-cuff",
+      "destination": "/product/multi-row-studded-ear-cuff-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/white-bead-bracelet",
+      "destination": "/product/white-beaded-bracelet-for-women",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-floral-cluster-earrings",
+      "destination": "/product/gold-tone-floral-cluster-stud-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-teardrop-necklace-with-crystal-pendant",
+      "destination": "/product/rectangular-crystal-pendant-necklace-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-pear-drop-earrings-on-warm-ivory",
+      "destination": "/product/pear-shaped-drop-earrings-with-floral-links",
+      "permanent": true
+    },
+    {
+      "source": "/product/asymmetric-botanical-three-stone-gold-studs",
+      "destination": "/product/three-stone-leaf-stud-earrings-with-pear-centre",
+      "permanent": true
+    },
+    {
+      "source": "/product/oval-sapphire-ring",
+      "destination": "/product/oval-sapphire-blue-statement-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-gold-pendant-necklace-flat-lay",
+      "destination": "/product/gold-tone-flower-pendant-necklace-with-stone-centre",
+      "permanent": true
+    },
+    {
+      "source": "/product/asymmetric-gold-floral-stud-earrings",
+      "destination": "/product/five-petal-flower-stud-earrings-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-herringbone-and-tennis-bracelets",
+      "destination": "/product/gold-tone-herringbone-and-tennis-bracelet-duo",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-gold-and-black-beaded-necklace",
+      "destination": "/product/black-bead-mangalsutra-necklace-with-gold-tone-beads",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-diamond-link-bracelet",
+      "destination": "/product/gold-tone-link-bracelet-with-round-stones",
+      "permanent": true
+    },
+    {
+      "source": "/product/pear-cut-gold-cuff-on-wrist",
+      "destination": "/product/pear-shaped-crystal-open-cuff-bracelet",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-gold-hexagon-pendant-necklace",
+      "destination": "/product/hexagon-pendant-necklace-with-round-centre-stone",
+      "permanent": true
+    },
+    {
+      "source": "/product/asymmetrical-gold-bracelet-with-pear-and-solitaire",
+      "destination": "/product/black-bead-bracelet-with-pear-and-round-stones",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-open-ended-gold-ring",
+      "destination": "/product/gold-tone-two-stone-open-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-tennis-bracelet-with-lotus-charm",
+      "destination": "/product/gold-tone-tennis-bracelet-with-lotus-charm",
+      "permanent": true
+    },
+    {
+      "source": "/product/golden-mangalsutra-crescent-pendant",
+      "destination": "/product/crescent-mangalsutra-necklace-with-black-beads",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-gold-lotus-sunburst-necklace",
+      "destination": "/product/lotus-sunburst-pendant-necklace-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/polished-daisy-gold-bangle-on-wrist",
+      "destination": "/product/gold-tone-daisy-flower-bangle",
+      "permanent": true
+    },
+    {
+      "source": "/product/thirteen-charm-gold-leaf-necklace",
+      "destination": "/product/gold-tone-necklace-with-tulip-charms",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-gold-huggies-with-heart-stones",
+      "destination": "/product/heart-drop-huggie-hoop-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-gold-halo-earrings",
+      "destination": "/product/floral-halo-ear-cuff-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/gilded-ear-cuff-and-flower-chain",
+      "destination": "/product/gold-tone-chain-ear-cuff-with-flower-stud",
+      "permanent": true
+    },
+    {
+      "source": "/product/floral-charm-twisted-wire-kada",
+      "destination": "/product/twisted-gold-tone-kada-bangle-with-floral-charms",
+      "permanent": true
+    },
+    {
+      "source": "/product/golden-botanical-crystal-v-necklace",
+      "destination": "/product/gold-tone-v-shaped-leaf-necklace-with-crystal-drop",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-gold-ear-cuff-with-pearl-dangles",
+      "destination": "/product/red-stone-ear-cuff-with-pearl-drops",
+      "permanent": true
+    },
+    {
+      "source": "/product/emerald-geometric-triangle-chain-ring",
+      "destination": "/product/emerald-green-triangle-chain-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/mini-gold-hoops-with-round-solitaire-drops",
+      "destination": "/product/mini-huggie-hoop-earrings-with-solitaire-drops",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-gold-ear-cuff-latakan",
+      "destination": "/product/gold-tone-ear-cuff-with-round-stone-drop",
+      "permanent": true
+    },
+    {
+      "source": "/product/emerald-halo-ring",
+      "destination": "/product/emerald-green-oval-halo-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/bow-ring",
+      "destination": "/product/gold-tone-bow-ring-for-women",
+      "permanent": true
+    },
+    {
+      "source": "/product/seven-stone-gold-c-shaped-earring",
+      "destination": "/product/seven-stone-c-shaped-stud-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/product/triple-stone-gold-huggie-hoop-pair",
+      "destination": "/product/baguette-huggie-hoop-earrings-with-three-stones",
+      "permanent": true
+    },
+    {
+      "source": "/product/triple-layer-chain-crystal-bangle",
+      "destination": "/product/triple-layer-crystal-chain-bangle",
+      "permanent": true
+    },
+    {
+      "source": "/product/Celestial-Bow-Ear-Cuff",
+      "destination": "/product/gold-tone-bow-ear-cuff-with-star-and-heart",
+      "permanent": true
+    },
+    {
+      "source": "/product/baguette-charm-twisted-wire-kada",
+      "destination": "/product/twisted-kada-bangle-with-baguette-charms",
+      "permanent": true
+    },
+    {
+      "source": "/product/diamond-hand-mangalsutra",
+      "destination": "/product/black-bead-mangalsutra-bracelet-with-square-stone",
+      "permanent": true
+    },
+    {
+      "source": "/product/gold-chevron-diamond-ring",
+      "destination": "/product/gold-tone-v-shaped-chevron-ring",
+      "permanent": true
+    },
+    {
+      "source": "/product/delicate-triple-drop-gold-necklace",
+      "destination": "/product/gold-tone-pendant-necklace-with-three-stone-drops",
+      "permanent": true
+    },
+    {
+      "source": "/product/fan-medallion-crystal-pendant-necklace",
+      "destination": "/product/fan-shaped-pendant-necklace-with-square-crystal",
+      "permanent": true
+    },
+    {
+      "source": "/product/organic-wave-pearl-cuff-bangle",
+      "destination": "/product/gold-tone-wave-cuff-bangle-with-pearl-accents",
+      "permanent": true
+    },
+    {
+      "source": "/product/three-stone-gold-baguette-ring",
+      "destination": "/product/three-stone-baguette-ring-in-gold-tone",
+      "permanent": true
+    },
+    {
+      "source": "/product/studded-cuff-bracelet",
+      "destination": "/product/wide-gold-tone-studded-cuff-bracelet",
+      "permanent": true
+    },
+    {
+      "source": "/product/sunburst-crescent-hoops",
+      "destination": "/product/gold-tone-crescent-hoop-earrings-with-sunburst-design",
+      "permanent": true
+    },
+    {
+      "source": "/product/elegant-gold-leaf-diamond-ring",
+      "destination": "/product/gold-tone-leaf-ring-with-round-centre-stone",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -20,21 +345,34 @@
     {
       "source": "/(fonts|assets|images|brand)/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
       ]
     },
     {
       "source": "/manifest.webmanifest",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache" },
-        { "key": "Content-Type", "value": "application/manifest+json" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
       ]
     }
-  ]
+  ],
+  "cleanUrls": true
 }

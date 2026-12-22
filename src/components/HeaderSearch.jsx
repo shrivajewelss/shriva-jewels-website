@@ -191,7 +191,7 @@ export default function HeaderSearch() {
                     <button
                       key={p.id}
                       type="button"
-                      onClick={() => handleSelectProduct(p.id)}
+                      onClick={() => handleSelectProduct(p.slug || p.id)}
                       className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-sand/60"
                     >
                       <img
@@ -203,7 +203,7 @@ export default function HeaderSearch() {
                             e.currentTarget.src = resolveFallbackImageUrl(p.image);
                           }
                         }}
-                        alt={`${p.name} - Shriva Jewels ${p.category || "jewellery"}`}
+                        alt={p.name}
                         className="h-11 w-11 rounded-lg object-cover bg-white border border-line/50 shrink-0"
                         loading="lazy"
                         decoding="async"
@@ -295,7 +295,7 @@ export default function HeaderSearch() {
                     <button
                       key={p.id}
                       type="button"
-                      onClick={() => handleSelectProduct(p.id)}
+                      onClick={() => handleSelectProduct(p.slug || p.id)}
                       className="flex w-full items-center gap-3 p-2 text-left hover:bg-sand/60 rounded-lg"
                     >
                       <img
@@ -307,7 +307,7 @@ export default function HeaderSearch() {
                             e.currentTarget.src = resolveFallbackImageUrl(p.image);
                           }
                         }}
-                        alt={`${p.name} - Shriva Jewels ${p.category || "jewellery"}`}
+                        alt={p.name}
                         loading="lazy"
                         decoding="async"
                         className="h-10 w-10 rounded object-cover bg-white border border-line/50 shrink-0"

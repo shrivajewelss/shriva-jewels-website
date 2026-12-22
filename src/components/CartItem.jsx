@@ -13,7 +13,7 @@ export default function CartItem({ line }) {
 
   return (
     <li className={`flex gap-4 border-b border-line py-5 ${!isAvailable ? "opacity-75" : ""}`}>
-      <Link to={`/product/${product.id}`} className="relative shrink-0 overflow-hidden rounded-md">
+      <Link to={`/product/${product.slug || product.id}`} className="relative shrink-0 overflow-hidden rounded-md">
         <img
           {...getResponsiveImageProps(product.image, "84px", 400)}
           onError={(e) => {
@@ -23,7 +23,7 @@ export default function CartItem({ line }) {
               e.currentTarget.src = resolveFallbackImageUrl(product.image);
             }
           }}
-          alt={`${product.name} - Shriva Jewels ${product.category || "jewellery"}`}
+          alt={product.name}
           width="96"
           height="128"
           loading="lazy"
@@ -42,7 +42,7 @@ export default function CartItem({ line }) {
         <div className="flex justify-between gap-3">
           <div className="min-w-0">
             <h3 className="font-display text-xl leading-snug">
-              <Link to={`/product/${product.id}`} className="text-ink hover:text-maroon">
+              <Link to={`/product/${product.slug || product.id}`} className="text-ink hover:text-maroon">
                 {product.name}
               </Link>
             </h3>

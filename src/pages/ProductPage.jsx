@@ -1,8 +1,9 @@
+import { productSeo } from "../utils/productSeo.js";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCatalog } from "../context/CatalogContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
-import { usePageMeta } from "../hooks/usePageMeta.js";
+import { SITE, usePageMeta } from "../hooks/usePageMeta.js";
 import { formatPrice } from "../utils/currency.js";
 import { trackViewItem, trackAddToCart } from "../utils/analytics.js";
 import ProductGallery from "../components/ProductGallery.jsx";
@@ -25,14 +26,9 @@ export default function ProductPage() {
     if (product) trackViewItem(product);
   }, [product]);
 
-  usePageMeta({
-    title: product ? `${product.name}${product.code ? ` (${product.code})` : ""} — Shriva Jewels` : "Page not found — Shriva Jewels",
-    description: product ? `${product.name}${product.code ? `, product code ${product.code}` : ""}, ${formatPrice(product.price)}. Book on WhatsApp.` : undefined,
-    keywords: product
-      ? `${product.name}, ${product.code ? `code ${product.code}, ` : ""}${product.category || "jewellery"}, buy ${product.name} online, Shriva Jewels ${product.name}, fashion ${product.category || "jewellery"} price ${formatPrice(product.price)}`
-      : undefined,
-    path: product ? `/product/${product.id}` : undefined,
-    noindex: !loading && !product,
+  usePageMeta(product ? productSeo(product, SITE) : {
+    title: loading ? "Shriva Jewels" : "Page not found | Shriva Jewels",
+    noindex: !loading,
   });
   if (loading && !product) return <LoadingState label="Loading product…" />;
   if (!product) return <NotFound />;
