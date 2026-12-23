@@ -45,9 +45,6 @@ export default function ProductPage() {
         <div className="self-start md:sticky md:top-40 md:pt-3">
           {cat?.slug && <Link to={`/category/${cat.slug}`} className="eyebrow hover:text-maroon">{cat.name}</Link>}
           <h1 className="mt-2 text-4xl font-medium leading-tight lg:text-5xl">{product.name}</h1>
-          {product.code ? (
-            <p className="mt-4 text-xs uppercase tracking-[0.18em] text-muted">Product code · {product.code}</p>
-          ) : null}
           <div className="mt-5 flex flex-wrap items-center gap-3 border-b border-line pb-5">
             <p className="text-2xl font-medium text-maroon">{formatPrice(product.price)}</p>
             {product.originalPrice != null && (
