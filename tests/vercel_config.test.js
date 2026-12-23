@@ -23,6 +23,7 @@ test("vercel.json exists, is valid JSON, and has correct SPA rewrites", () => {
   assert.ok(Array.isArray(config.rewrites), "rewrites should be an array");
   const spaRewrite = config.rewrites.find((r) => r.source === "/(.*)" || r.source === "/:path*");
   assert.ok(spaRewrite, "SPA catch-all rewrite rule must exist");
-  assert.equal(spaRewrite.destination, "/index.html");
+  assert.equal(config.cleanUrls, true);
+  assert.equal(spaRewrite.destination, "/");
 });
 
